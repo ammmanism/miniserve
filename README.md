@@ -119,7 +119,7 @@ four rows on four cores thrash. That is the measurement, not a model.
 
 A production-shaped SLO admits **zero** requests on this hardware. The planner
 returns `0`, not a plausible-looking number. Details:
-[`docs/CAPACITY.md`](docs/CAPACITY.md), data:
+[`docs/CAPACITY.md`](https://github.com/ammmanism/miniserve/blob/main/docs/CAPACITY.md), data:
 [`bench/data/slo_capacity.csv`](bench/data/slo_capacity.csv).
 
 ### Cost per million tokens
@@ -255,7 +255,7 @@ Full reproduction steps: [`REPRODUCE.md`](REPRODUCE.md).
 
 ## Contributing & Discipline
 
-Bound by **[AGENTS.md](AGENTS.md)**:
+Bound by **[AGENTS.md](https://github.com/ammmanism/miniserve/blob/main/AGENTS.md)**:
 - No CSV, no claim — a performance number without a committed CSV is deleted.
 - No fabricated comparisons — vLLM/SGLang numbers need a run or a citation.
 - ≤ 200 lines of net new code per logical pass; one core file per task.
