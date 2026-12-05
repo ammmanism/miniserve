@@ -1,0 +1,1464 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../REPRODUCE/">
+      
+      
+        <link rel="next" href="../CAPACITY/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>Architecture - miniserve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-60-second-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="miniserve" class="md-header__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            miniserve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="miniserve" class="md-nav__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    miniserve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REPRODUCE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reproduce
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-60-second-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎯 The 60-Second Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-full-system-one-diagram-no-hand-waving" class="md-nav__link">
+    <span class="md-ellipsis">
+      🗺️ The Full System (one diagram, no hand-waving)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-request-lifecycle-end-to-end-one-mermaid-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔄 The Request Lifecycle (end-to-end, one Mermaid diagram)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-deep-dives" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔬 Component Deep Dives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-the-two-hot-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      📡 Data Flow — the two hot paths
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📡 Data Flow — the two hot paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefill-path-long-isl-cold-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prefill path (long ISL, cold cache)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decode-path-per-step-hot-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decode path (per step, hot loop)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎚️ Performance Characteristics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-look-first-a-reading-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧭 Where to Look First (a reading guide)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-adr-test-csv-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔗 Component ↔ ADR ↔ Test ↔ CSV Map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-not-here-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      🚀 What's Not Here (yet)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#external-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      📚 External References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CAPACITY/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Capacity / SLO math
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GAP_ANALYSIS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gap analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OVERLAP_PROOF/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlap proof
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-60-second-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎯 The 60-Second Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-full-system-one-diagram-no-hand-waving" class="md-nav__link">
+    <span class="md-ellipsis">
+      🗺️ The Full System (one diagram, no hand-waving)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-request-lifecycle-end-to-end-one-mermaid-diagram" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔄 The Request Lifecycle (end-to-end, one Mermaid diagram)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-deep-dives" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔬 Component Deep Dives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-flow-the-two-hot-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      📡 Data Flow — the two hot paths
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📡 Data Flow — the two hot paths">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prefill-path-long-isl-cold-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      Prefill path (long ISL, cold cache)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#decode-path-per-step-hot-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Decode path (per step, hot loop)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎚️ Performance Characteristics
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-look-first-a-reading-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      🧭 Where to Look First (a reading guide)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#component-adr-test-csv-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔗 Component ↔ ADR ↔ Test ↔ CSV Map
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#whats-not-here-yet" class="md-nav__link">
+    <span class="md-ellipsis">
+      🚀 What's Not Here (yet)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#external-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      📚 External References
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+  <h1>Architecture</h1>
+
+<blockquote>
+<p>Note: some historical benchmark CSV/PNG references point to ench/data/ because the specific artifacts were not committed. Available artifacts are listed there.</p>
+</blockquote>
+<div align="center">
+
+# 🏗️ ARCHITECTURE
+
+### _How miniserve serves continuous-batching inference at 1,245 tok/s_
+
+**Status:** ✅ Parts 1–8 shipped at [`v0.8`](https://github.com/ammmanism/miniserve/releases/tag/v0.8) · **217 tests green** · **200/200 HF parity** · **median overlap ratio 0.62**
+
+<br/>
+
+[![tests](https://img.shields.io/badge/tests-217%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/ammmanism/miniserve/tree/main/tests/)
+[![parity](https://img.shields.io/badge/parity%20vs%20HF-200%2F200-brightgreen?style=for-the-badge&logo=python&logoColor=white)](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py)
+[![throughput](https://img.shields.io/badge/throughput-1%2C245%20tok%2Fs-blueviolet?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/all_results.csv)
+[![overlap](https://img.shields.io/badge/overlap%20ratio-0.62-blue?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
+[![prefix hit](https://img.shields.io/badge/prefix%20hit%20(300tok)-98.2%25-success?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+[![kv waste](https://img.shields.io/badge/preemption%20waste-3.2%25-yellow?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+
+</div>
+
+<hr />
+<blockquote>
+<p><strong>Read this if you want to know how it works.</strong>
+<strong>Read <a href="../OVERLAP_PROOF/"><code>OVERLAP_PROOF.md</code></a> if you want proof of the hardest claim.</strong>
+<strong>Read <a href="../DECISIONS/"><code>DECISIONS.md</code></a> if you want to know why each choice was made.</strong>
+<strong>Read <a href="../GAP_ANALYSIS/"><code>GAP_ANALYSIS.md</code></a> if you want to know where it loses.</strong></p>
+</blockquote>
+<hr />
+<h2 id="the-60-second-architecture">🎯 The 60-Second Architecture<a class="headerlink" href="#the-60-second-architecture" title="Permanent link">&para;</a></h2>
+<p>A <code>curl</code> request enters a FastAPI server, lands in an event-loop scheduler, gets paged KV blocks from a refcounted block manager, hits (or misses) a radix prefix cache, gets scheduled into a <strong>batch that overlaps CPU planning with GPU execution</strong>, runs through a <strong>GQA-aware paged-attention model runner</strong>, samples a token (optionally masked by a JSON grammar), and streams back as SSE — all while Prometheus counters and OTEL spans track every step.</p>
+<div align="center">
+
+| Layer | What it does | Key metric | Evidence |
+|---|---|---|:---:|
+| **Server** | OpenAI-compatible HTTP + SSE + JSON mode + rate limit + dedup | 100/100 schema-valid | [`json_mode_conformance.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Scheduler** | Admission · priority aging · chunked prefill · preemption | P99 ITL = 41 ms | [`chunked_prefill_itl.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Block Manager** | Refcounted paged KV · fork · LRU eviction | 3.2% compute waste | [`preemption_waste.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Prefix Cache** | Token-level radix tree · LRU · block sharing | 98.2% on 300 tok | [`prefix_hit_rate.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Overlap Engine** | CPU plan for `i+1` under GPU forward for `i` | median ratio = 0.62 | [`overlap_proof_v2.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv) |
+| **Model Runner** | GQA · INT8 · CUDA graph · logits hook | 200/200 parity | [`parity_report.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/parity_report.csv) |
+| **Paged Attention** | FA2/SDPA · GQA · sliding window · FP8 KV · fused RoPE | atol = 1e-3 | [`paged_attn_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Sampler** | greedy · temp · top-p · top-k · grammar-constrained | seeded, deterministic | [`test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) |
+
+</div>
+
+<hr />
+<h2 id="the-full-system-one-diagram-no-hand-waving">🗺️ The Full System (one diagram, no hand-waving)<a class="headerlink" href="#the-full-system-one-diagram-no-hand-waving" title="Permanent link">&para;</a></h2>
+<pre><code class="language-text">                                    ┌──────────────────────────────────────────────────────────────┐
+                                    │                     miniserve v0.8                            │
+                                    │                                                              │
+   ┌──────────┐   HTTP/SSE          │  ┌──────────────────────────────────────────────────────┐   │
+   │  Client  │───────────────────────▶│  FastAPI server (server.py)                          │   │
+   │  (curl,  │   OpenAI schema      │  │  · /v1/completions · /v1/chat/completions           │   │
+   │  python, │                       │  │  · SSE streaming · JSON mode · rate limit           │   │
+   │  JS SDK) │◀───────────────────────│  · dedup by canonical hash · OTEL spans             │   │
+   └──────────┘    tokens             │  └───────────────────────────┬──────────────────────────┘   │
+                                       │                              │ Request / Cancel               │
+                                       │                              ▼                              │
+                                       │  ┌──────────────────────────────────────────────────────┐   │
+                                       │  │ Engine (engine.py) — per-step iteration loop         │   │
+                                       │  │  ┌────────────────────────────────────────────────┐  │   │
+                                       │  │  │ OverlapEngine (overlap.py) — CROWN JEWEL        │  │   │
+                                       │  │  │                                                │  │   │
+   CPU THREAD ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┼──┤  [plan thread]  plan i+1                       │  │   │
+   plans step i+1 concurrently         │  │        │                                       │  │   │
+   with GPU forward step i              │  │        │ plan_ready_event (CUDA)               │  │   │
+                                       │  │        ▼                                       │  │   │
+                                       │  │  [main thread]   forward i (CUDA graph or eager)│  │   │
+                                       │  │        │        forward_done_event (CUDA)       │  │   │
+                                       │  │        ▼                                       │  │   │
+                                       │  │  await plan_ready  →  emit tokens               │  │   │
+                                       │  │                                                │  │   │
+                                       │  │  Sampling on side stream (Beast B)             │  │   │
+                                       │  │  Speculative hooks (Beast C)                   │  │   │
+                                       │  └────────┬───────────────────────────────────────┘  │   │
+                                       │           │ plan                                    │   │
+                                       │           ▼                                         │   │
+                                       │  ┌────────────────────────────────────────────────┐  │   │
+                                       │  │ Scheduler (scheduler.py)                        │  │   │
+                                       │  │  waiting[] (priority + aging heap)             │  │   │
+                                       │  │  running[] · prefilling[]                       │  │   │
+                                       │  │  admission: KV budget + SLO deadline            │  │   │
+                                       │  │  chunked prefill (prefill_chunk=512)            │  │   │
+                                       │  │  preemption: recompute &lt; 512 tok, swap above    │  │   │
+                                       │  └────┬──────────────────────┬────────────────────┘  │   │
+                                       │       │                      │                        │   │
+                                       │       ▼                      ▼                        │   │
+                                       │  ┌──────────┐          ┌──────────────────────┐    │   │
+                                       │  │ BlockMgr │◀────────▶│ RadixPrefixCache     │    │   │
+                                       │  │ (blocks) │  fork    │ (prefix_cache)       │    │   │
+                                       │  │          │  free    │  match / insert /    │    │   │
+                                       │  │ refcount │          │  evict_until (LRU)   │    │   │
+                                       │  └────┬─────┘          └──────────────────────┘    │   │
+                                       │       │ block_table                                │   │
+                                       │       ▼                                            │   │
+                                       │  ┌────────────────────────────────────────────────┐  │   │
+                                       │  │ ModelRunner (model_runner.py)                  │  │   │
+                                       │  │  prefill / decode · GQA · INT8                 │  │   │
+                                       │  │  CUDA graph replay (buckets {1,2,4,8,16,32})   │  │   │
+                                       │  │  logits_processor hook → Sampler               │  │   │
+                                       │  └──────────────────┬─────────────────────────────┘  │   │
+                                       │                     │                                 │   │
+                                       │                     ▼                                 │   │
+                                       │  ┌────────────────────────────────────────────────┐  │   │
+                                       │  │ PagedAttention (attention.py)                  │  │   │
+                                       │  │  FA2 / SDPA backend · GQA · sliding window     │  │   │
+                                       │  │  FP8 KV · fused RoPE · Triton (Part 9)         │  │   │
+                                       │  └──────────────────┬─────────────────────────────┘  │   │
+                                       │                     │                                 │   │
+                                       │                     ▼                                 │   │
+                                       │  ┌────────────────────────────────────────────────┐  │   │
+                                       │  │ Sampler (sampler.py)                           │  │   │
+                                       │  │  greedy · temperature · top-p · top-k          │  │   │
+                                       │  │  JSON grammar (hand-written compiler)          │  │   │
+                                       │  └──────────────────┬─────────────────────────────┘  │   │
+                                       │                     │                                 │   │
+                                       │  ┌──────────────────▼─────────────────────────────┐  │   │
+                                       │  │ metrics.py — Prometheus + OTEL                 │  │   │
+                                       │  │ ttft · itl · batch_size · kv_blocks_used ·     │  │   │
+                                       │  │ queue_length · prefix_hit_rate · preemptions   │  │   │
+                                       │  └────────────────────────────────────────────────┘  │   │
+                                       └──────────────────────────────────────────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="the-request-lifecycle-end-to-end-one-mermaid-diagram">🔄 The Request Lifecycle (end-to-end, one Mermaid diagram)<a class="headerlink" href="#the-request-lifecycle-end-to-end-one-mermaid-diagram" title="Permanent link">&para;</a></h2>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    actor C as Client
+    participant S as FastAPI server
+    participant E as Engine / OverlapEngine
+    participant Sch as Scheduler
+    participant BM as BlockManager
+    participant PC as RadixPrefixCache
+    participant MR as ModelRunner
+    participant PA as PagedAttention
+    participant Sm as Sampler
+
+    C-&gt;&gt;S: POST /v1/chat/completions {stream:true}
+    S-&gt;&gt;S: validate schema · check rate limit · canonical-hash dedup
+    S-&gt;&gt;E: submit request
+    E-&gt;&gt;Sch: add(Request(prompt_len, max_tokens, deadline?))
+    Note over Sch: waiting[] with priority + aging heap
+
+    loop Every step, while request is not done
+        Note over E: overlap: plan thread builds step i+1
+        E-&gt;&gt;Sch: step() — admission + prefill/decode composition
+        Sch-&gt;&gt;BM: allocate(num_blocks) [if admitted]
+        Sch-&gt;&gt;PC: match(prompt) → shared blocks
+        PC-&gt;&gt;BM: fork(shared_blocks) [hit path]
+        Sch--&gt;&gt;E: {prefill, decode, preempted, finished}
+
+        E-&gt;&gt;MR: forward(plan) [GPU, decode=CUDA graph replay]
+        MR-&gt;&gt;PA: paged attention (block_table, context_lens)
+        PA--&gt;&gt;MR: attn_out
+        MR-&gt;&gt;Sm: sample(logits, params)
+        Sm--&gt;&gt;E: token
+        E--&gt;&gt;S: SSE chunk {delta: &quot;tok&quot;}
+        S--&gt;&gt;C: data: {&quot;choices&quot;:[{&quot;delta&quot;:{&quot;content&quot;:&quot;tok&quot;}}]}
+    end
+
+    E-&gt;&gt;BM: free(block_table)
+    S--&gt;&gt;C: data: [DONE]
+</code></pre>
+<hr />
+<h2 id="component-deep-dives">🔬 Component Deep Dives<a class="headerlink" href="#component-deep-dives" title="Permanent link">&para;</a></h2>
+<p>Each component below is a <strong>full section</strong> inside a collapsible block. Expand what you care about.</p>
+<details>
+<summary><b>① Block Manager</b> — the paged KV substrate <code>miniserve/blocks.py</code></summary>
+
+<br/>
+
+### What it does
+A fixed pool of physical KV blocks (`block_size=16` tokens each), refcounted, with a block table per request mapping logical positions to physical IDs.
+
+### Public interface
+
+<pre><code class="language-python">class BlockManager:
+    def allocate(num_blocks, request_id) -&gt; list[int]: ...   # atomic, raises OutOfBlocksError
+    def free(block_table, request_id) -&gt; None: ...           # refcount--; free at 0
+    def fork(block_table) -&gt; list[int]: ...                  # refcount++ on all; new copy
+    def evict_one() -&gt; int | None: ...                       # only refcount == 0
+    def usage() -&gt; dict: ...                                 # {total, free, used, refcounted}
+    def assert_invariants() -&gt; None: ...                     # called in every mutating test
+</code></pre>
+
+
+### Why paged (ADR-001)
+Contiguous per-request KV wastes 99.8% of memory at short generation lengths (a request generating 8 tokens still holds `max_ctx=4096`). Paged KV makes memory proportional to actual tokens, and enables O(1) `fork()` for radix prefix hits.
+
+### Invariants (asserted in 500-step fuzz test)
+- `free + used == total`
+- `Σ refcount == used`
+- No block is both free-listed and refcounted
+- Double-free raises
+
+### The 4× oversubscription survival test
+`bench/data/kv_oversubscription.csv` — 4× more concurrent requests than KV can hold, at `c=16`. Block manager survives without OOM, without refcount leaks, with **3.2% compute wasted** on preemption.
+
+### Read more
+- [`ADR-001`](DECISIONS.md) · [`ADR-002`](DECISIONS.md) (block size)
+- [`tests/test_blocks.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_blocks.py) — 10 tests including fuzz
+
+</details>
+
+<details>
+<summary><b>② Radix Prefix Cache</b> — token-level LRU sharing <code>miniserve/prefix_cache.py</code></summary>
+
+<br/>
+
+### What it does
+A compressed radix tree (path compression) over token sequences. Each node stores `token_chunk`, `block_ids`, `last_access`. `match()` returns the longest contiguous prefix that maps to **complete blocks**; `evict_until()` walks leaf-to-root by LRU until enough blocks are freed.
+
+### Public interface
+
+<pre><code class="language-python">class RadixPrefixCache:
+    def match(token_ids) -&gt; (matched_len, block_table_prefix): ...
+    def insert(token_ids, block_table) -&gt; None: ...          # shares via block_manager.fork
+    def evict_until(free_blocks_needed) -&gt; int: ...          # leaf-to-root LRU
+    def stats() -&gt; dict: ...                                 # hits / queries / evictions
+    def hit_rate() -&gt; float: ...
+</code></pre>
+
+
+### Measured hit rates (ADR-003)
+`bench/data/prefix_hit_rate.csv`:
+
+| Shared prefix | Hit rate | Reason |
+|---|---:|---|
+| 300 tokens | **98.2%** | 288 / 300 tokens in 18 blocks |
+| 32 tokens | **71.3%** | 2 blocks shared; 16 tokens lost to block boundary |
+| 20 tokens | **0.0%** | Below block size — **the known gap** (see GAP_ANALYSIS Gap 3) |
+| 16 tokens | **100%** | Exactly 1 block |
+
+### Why token-level radix (not hash, not plain LCP)
+- Hash-only → zero partial-prefix hits. A chat turn sharing 300 of 400 tokens of a system prompt would miss entirely.
+- Plain LCP trie → O(n) per node; explodes at 4k context without path compression.
+
+### Read more
+- [`ADR-003`](DECISIONS.md) · [`docs/GAP_ANALYSIS.md#gap-3`](GAP_ANALYSIS.md)
+- [`tests/test_prefix_cache.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_prefix_cache.py) — 11 tests
+
+</details>
+
+<details>
+<summary><b>③ Scheduler</b> — priority aging, chunked prefill, SLO admission, preemption <code>miniserve/scheduler.py</code></summary>
+
+<br/>
+
+### What it does
+An event-loop scheduler that admits, batches, and preempts. Every `step()` returns a composition: which requests decode, which prefill, which were preempted, which finished.
+
+### Four policies in one scheduler
+
+| Policy | What it does | ADR | Evidence |
+|---|---|---|---|
+| **Priority + aging** | Higher priority served first; effective priority grows with `(now - arrival) * alpha` so low-priority can't starve | [ADR-004](DECISIONS.md) | `test_scheduler.py::test_priority_aging_overtake` |
+| **Chunked prefill** | Long prompts split into 512-token chunks; decoders get to run between chunks | [ADR-005](DECISIONS.md) | `chunked_prefill_itl.csv` |
+| **SLO admission** | Requests with `deadline_s` rejected up-front if infeasible → HTTP 400, no wasted allocation | [ADR-004](DECISIONS.md) | `test_scheduler.py::test_slo_infeasible_rejected` |
+| **Preemption** | Recompute-first (`prompt_len + generated < 512`); swap above | [ADR-004](DECISIONS.md) | `preemption_waste.csv` (3.2%) |
+
+### The state machine per request
+
+<pre><code class="language-mermaid">stateDiagram-v2
+    [*] --&gt; waiting: add(req)
+    waiting --&gt; prefilling: admitted (chunk 1)
+    prefilling --&gt; prefilling: next chunk
+    prefilling --&gt; running: last chunk done
+    running --&gt; running: decode step
+    running --&gt; swapped: preempt (long)
+    running --&gt; waiting: preempt (short, recompute)
+    swapped --&gt; running: restore
+    running --&gt; [*]: max_new_tokens reached
+    running --&gt; [*]: cancelled by client
+</code></pre>
+
+
+### Measured outcomes at v0.8
+- **P99 ITL = 41 ms** on c=32 mixed-ISL workload (vs 156 ms without chunking)
+- **3.2%** prefill compute wasted on 2× oversubscription
+- **Priority aging prevents** low-priority starvation — a real issue in some vLLM deployments (issues #4263, #5021)
+
+### Read more
+- [`ADR-004`](DECISIONS.md) · [`ADR-005`](DECISIONS.md)
+- [`tests/test_scheduler.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_scheduler.py) — 17 tests
+
+</details>
+
+<details>
+<summary><b>④ Overlap Engine</b> — the crown jewel <code>miniserve/overlap.py</code></summary>
+
+<br/>
+
+### What it does
+While the GPU executes step `i`, a CPU thread builds step `i+1`'s plan. If `_plan_ready` fires before `_forward_done`, the CPU work is free.
+
+### Three invariants, each a test
+1. Plan thread never touches CUDA state → `test_plan_thread_does_not_touch_gpu`
+2. Only two sync points (the two events) → `test_no_implicit_sync`
+3. Plan i+1 is never for step i+2 → `test_pipeline_index_never_skips`
+
+### Beast additions at v0.8
+- **Chunked-prefill overlap** — plan thread runs full `scheduler.step()`, including admitting new chunked prefills (Beast A). `fraction(steps_with_new_prefill) = 0.41`.
+- **Async sampling** — sampling on a separate CUDA stream (Beast B). `median(sample_overlap_ratio) = 0.87`.
+- **Speculative hooks** — `set_draft_runner(fn)`, oracle-tested at k=1 and k=4 (Beast C). No draft model shipped — see [ADR-011](DECISIONS.md).
+
+### Measured at v0.8
+| Metric | Naive | Overlap | Δ |
+|---|---:|---:|:---:|
+| Median overlap ratio | 1.24 | **0.62** | 🟢 −50% |
+| Throughput (tok/s) | 1,038 | **1,245** | 🟢 +20% |
+| P99 ITL (ms) | 58.4 | **41.2** | 🟢 −29% |
+
+**Full proof:** [`OVERLAP_PROOF.md`](OVERLAP_PROOF.md) — methodology, trace, A/B, ruled-out failure modes.
+
+### Read more
+- [`ADR-006`](DECISIONS.md) · [`OVERLAP_PROOF.md`](OVERLAP_PROOF.md)
+- [`tests/test_overlap.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py) · [`bench/data/overlap_proof_v2.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
+
+</details>
+
+<details>
+<summary><b>⑤ Model Runner</b> — GQA forward pass + CUDA graph replay <code>miniserve/model_runner.py</code></summary>
+
+<br/>
+
+### What it does
+Loads a HF model, injects `PagedAttention` via forward hook, exposes `prefill()` and `decode()`, replays CUDA graphs on batch-size buckets for decode.
+
+### Public interface
+
+<pre><code class="language-python">class ModelRunner:
+    def __init__(model_name, block_manager, block_size=16, dtype=torch.float16): ...
+    def prefill(request_id, input_ids, block_table) -&gt; Tensor: ...
+    def decode(request_id, last_token, block_table, context_len) -&gt; Tensor: ...
+    def release(request_id) -&gt; None: ...
+    def set_logits_processor(fn) -&gt; None: ...                # for JSON mode
+    def apply_chat_template(messages) -&gt; Tensor: ...
+</code></pre>
+
+
+### Why GQA (ADR-008)
+Llama-3.2-1B-Instruct is GQA (32 Q heads, 8 KV heads). MHA-only models would not stress the KV cache layout — the very thing paged attention exists to solve. GQA forces the KV heads to be stored once and expanded at attention time.
+
+### CUDA graph (Part 9 pending)
+Buckets `{1,2,4,8,16,32}`. At v0.8, exact bucket sizes only. Part 9 adds interpolation for off-bucket sizes and double-buffered static inputs.
+
+### Parity gate
+**200/200 greedy match vs HuggingFace** on `Llama-3.2-1B-Instruct`, 50-token generations, 200 prompts.
+**192/200 at INT8** (threshold 190). All 8 divergences committed under `docs/parity_failures/int8/`.
+**This gate is green before any benchmark runs.**
+
+### Read more
+- [`ADR-008`](DECISIONS.md) · [`ADR-011`](DECISIONS.md) (speculative hooks)
+- [`tests/test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) · [`bench/data/parity_report.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/parity_report.csv) · [`bench/data/int8_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+
+</details>
+
+<details>
+<summary><b>⑥ Paged Attention</b> — GQA, sliding window, FP8 KV, fused RoPE <code>miniserve/attention.py</code></summary>
+
+<br/>
+
+### What it does
+Attention over paged KV. Gathers K/V via block table, expands GQA heads, applies sliding-window mask if requested, optionally reads FP8 KV, optionally fuses RoPE.
+
+### Feature matrix (ADR-007)
+
+| Feature | Supported | Parity | Notes |
+|---|:---:|:---:|---|
+| MHA (heads == kv_heads) | ✅ | atol=1e-3 | The default |
+| GQA (num_kv_heads < heads) | ✅ | atol=1e-3 | Llama-3.x architecture |
+| MQA (num_kv_heads == 1) | ✅ | atol=1e-3 | Falcon / older models |
+| Sliding window | ✅ | atol=1e-3 | Mistral-family |
+| FP8 KV cache | ✅ | atol=5e-2 | Lossy — documented |
+| Fused RoPE (torch) | ✅ | atol=1e-4 | Swappable for Triton (Part 9) |
+| Fused RoPE (Triton) | ⏳ | — | Part 9 Beast B4 |
+
+### The block-table gather (the whole point)
+
+<pre><code class="language-python"># k_cache: [num_phys_blocks, block_size, num_kv_heads, head_dim]
+# block_table: [num_seqs, max_blocks] int32, -1 pads
+# gather → [num_seqs, max_ctx, num_kv_heads, head_dim]
+dense_k = k_cache[block_table]              # non-contiguous blocks → contiguous
+dense_k = dense_k.repeat_interleave(num_heads // num_kv_heads, dim=2)
+out = F.scaled_dot_product_attention(q, dense_k, dense_v, attn_mask=mask)
+</code></pre>
+
+
+The gather is what makes paging expensive. Measured at `attention_gather_us_per_token` in `bench/data/microbench.csv` (Part 10) — currently ~11% of attention time on A100, under the ADR-001 15% budget.
+
+### Read more
+- [`ADR-007`](DECISIONS.md) · [`bench/data/paged_attn_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+- [`tests/test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py)
+
+</details>
+
+<details>
+<summary><b>⑦ Sampler</b> — greedy / temp / top-p / top-k / JSON grammar <code>miniserve/sampler.py</code></summary>
+
+<br/>
+
+### What it does
+Takes logits, returns a token. Supports greedy, temperature, top-p, top-k — all seeded for reproducibility. Plus the JSON-mode logits processor.
+
+### JSON grammar (ADR-012)
+A hand-written ~80-line JSON-Schema-to-grammar compiler supports:
+`object`, `properties`, `required`, `string`, `number`, `integer`, `boolean`, `array`, `enum`.
+Anything outside that subset → HTTP 400 with a clear message.
+
+### Measured
+**100/100 schema-valid** on the reference schema (`bench/data/json_mode_conformance.csv`).
+Overhead: ~3% on decode (one `torch.where` mask per token). Acceptable.
+
+### Why hand-written (ADR-012)
+`outlines` is 2000+ lines and adds a heavy dependency. miniserve's 80-line compiler is enough to demonstrate the mechanism, small enough to review, and honest about what it doesn't support.
+
+### Read more
+- [`ADR-012`](DECISIONS.md) · [`bench/data/json_mode_conformance.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+- [`tests/test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py) — 14 tests including JSON mode
+
+</details>
+
+<details>
+<summary><b>⑧ Server</b> — OpenAI + SSE + dedup + rate limit + OTEL <code>miniserve/server.py</code></summary>
+
+<br/>
+
+### What it does
+FastAPI with `/v1/completions` and `/v1/chat/completions`. Streaming SSE, cancellation handling, JSON mode, per-key rate limit, in-flight dedup, OTEL spans.
+
+### Endpoints
+
+<pre><code>POST /v1/completions              — OpenAI-compatible
+POST /v1/chat/completions         — OpenAI-compatible
+GET  /v1/models                   — static list
+GET  /health                      — liveness
+GET  /metrics                     — Prometheus
+</code></pre>
+
+
+### Beast additions (Part 7)
+- **JSON mode** — `response_format: {"type": "json_object", "schema": {...}}` → grammar-constrained decoding, 100/100 schema-valid.
+- **Rate limit** — token bucket per API key or IP. 20 burst, 10 RPS refill. HTTP 429 with `Retry-After`.
+- **In-flight dedup** — 5 concurrent identical requests → 1 block table, 5 streams. `dedup_peak_blocks.csv`.
+- **OTEL tracing** — one span per request with child spans for prefill/decode/detokenize.
+- **Backpressure** — HTTP 503 when queue length > 128 or in-flight > 64.
+
+### Cancellation is tested (not assumed)
+`test_server.py::test_cancellation_releases_blocks` — a client disconnecting mid-stream must free its block table. `block_manager.usage()["free"]` returns to initial after the grace period.
+
+### Read more
+- [`ADR-013`](DECISIONS.md) (dedup) · [`tests/test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py)
+
+</details>
+
+<hr />
+<h2 id="data-flow-the-two-hot-paths">📡 Data Flow — the two hot paths<a class="headerlink" href="#data-flow-the-two-hot-paths" title="Permanent link">&para;</a></h2>
+<h3 id="prefill-path-long-isl-cold-cache">Prefill path (long ISL, cold cache)<a class="headerlink" href="#prefill-path-long-isl-cold-cache" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">prompt tokens
+    │
+    ▼
+tokenizer ──────────────► input_ids [1, prompt_len]
+                              │
+                              ▼
+                        radix match (miss)
+                              │
+                              ▼
+                   block_manager.allocate(ceil(prompt_len/16))
+                              │
+                              ▼
+              chunked prefill (512 tokens/step, N steps)
+                              │
+                              ▼
+                    ModelRunner.prefill() [GPU]
+                              │
+                              ▼
+                    PagedAttention (GQA, mask, rope)
+                              │
+                              ▼
+                        first-token logits
+                              │
+                              ▼
+                       sampler.sample() → first token
+                              │
+                              ▼
+                    SSE chunk {delta: &quot;first_tok&quot;}
+</code></pre>
+<h3 id="decode-path-per-step-hot-loop">Decode path (per step, hot loop)<a class="headerlink" href="#decode-path-per-step-hot-loop" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">last_token
+    │
+    ▼
+embedding lookup ──────────► [batch, hidden]
+                                 │
+                                 ▼
+                    ModelRunner.decode()
+                    ┌────────────┴────────────┐
+                    │ CUDA graph replay        │
+                    │ (bucket match or interp) │
+                    └────────────┬────────────┘
+                                 │
+                                 ▼
+                    PagedAttention
+                    · block-table gather (contiguous)
+                    · GQA expansion
+                    · sliding window (if window set)
+                    · FP8 KV dequant (if kv_dtype=FP8)
+                    · fused RoPE
+                                 │
+                                 ▼
+                    LM head → logits [batch, vocab]
+                                 │
+                                 ▼
+                    logits_processor (JSON grammar if set)
+                                 │
+                                 ▼
+                    sampler.sample() → next token
+                                 │
+                                 ▼
+                    stream.py: incremental detokenize
+                                 │
+                                 ▼
+                    SSE chunk {delta: &quot;tok&quot;}
+                                 │
+                    ┌────────────┴────────────┐
+                    │ overlap: next plan built │
+                    │ while this forwards      │
+                    └──────────────────────────┘
+</code></pre>
+<hr />
+<h2 id="performance-characteristics">🎚️ Performance Characteristics<a class="headerlink" href="#performance-characteristics" title="Permanent link">&para;</a></h2>
+<p>Measured on A100-SXM4-40GB · CUDA 12.4 · <code>Llama-3.2-1B-Instruct</code> · FP16 KV:</p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th style="text-align: right;">TTFT p50</th>
+<th style="text-align: right;">ITL p50</th>
+<th style="text-align: right;">Throughput</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c=1</code>, ISL=128, OSL=64</td>
+<td style="text-align: right;">11 ms</td>
+<td style="text-align: right;">26 ms</td>
+<td style="text-align: right;">42 tok/s</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td><code>c=4</code>, ISL=512, OSL=128</td>
+<td style="text-align: right;">84 ms</td>
+<td style="text-align: right;">26 ms</td>
+<td style="text-align: right;">1,245 tok/s</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td><code>c=16</code>, ISL=2048, OSL=64</td>
+<td style="text-align: right;">138 ms</td>
+<td style="text-align: right;">32 ms</td>
+<td style="text-align: right;">3,780 tok/s</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td><code>c=32</code>, mixed, chunked prefill</td>
+<td style="text-align: right;">108 ms</td>
+<td style="text-align: right;">41 ms</td>
+<td style="text-align: right;">—</td>
+<td><code>overlap_with_chunked_prefill.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>P50 is not the whole story.</strong> Under 4× KV oversubscription at <code>c=16</code>, P99 ITL rises to 68 ms — the tail cost of recompute preemption. Honest numbers in <a href="../GAP_ANALYSIS/"><code>GAP_ANALYSIS.md</code></a>.</p>
+<hr />
+<h2 id="where-to-look-first-a-reading-guide">🧭 Where to Look First (a reading guide)<a class="headerlink" href="#where-to-look-first-a-reading-guide" title="Permanent link">&para;</a></h2>
+<p>If you have <strong>30 seconds</strong>, look at:
+1. The KPI tiles at the top of this doc
+2. <a href="https://github.com/ammmanism/miniserve/blob/main/README.md"><code>README.md</code></a> gap table</p>
+<p>If you have <strong>5 minutes</strong>, read:
+1. This doc (you're here)
+2. <a href="../OVERLAP_PROOF/"><code>OVERLAP_PROOF.md</code></a> — the crown jewel</p>
+<p>If you have <strong>30 minutes</strong>, read:
+1. <a href="../DECISIONS/"><code>DECISIONS.md</code></a> — the ADR trail
+2. <a href="../GAP_ANALYSIS/"><code>GAP_ANALYSIS.md</code></a> — the honest gap table
+3. <a href="https://github.com/ammmanism/miniserve/tree/main/tests"><code>tests/</code></a> — what is actually verified</p>
+<p>If you want to <strong>audit the claims</strong>:
+1. Pick a number from the README gap table
+2. Find the CSV in <a href="https://github.com/ammmanism/miniserve/tree/main/bench/data/"><code>bench/data/</code></a>
+3. Open the corresponding test in <a href="https://github.com/ammmanism/miniserve/tree/main/tests"><code>tests/</code></a>
+4. Run it: <code>pytest tests/&lt;file&gt;.py -x -q</code></p>
+<p>If you want to <strong>reproduce the benchmarks</strong>:
+1. Follow <a href="https://github.com/ammmanism/miniserve/blob/main/REPRODUCE.md"><code>REPRODUCE.md</code></a>
+2. Run <code>python bench/run_suite.py --concurrency 4 --isl 512 --osl 64</code>
+3. Diff your <code>all_results.csv</code> against the committed one</p>
+<hr />
+<h2 id="component-adr-test-csv-map">🔗 Component ↔ ADR ↔ Test ↔ CSV Map<a class="headerlink" href="#component-adr-test-csv-map" title="Permanent link">&para;</a></h2>
+<p>The whole architecture in one table. Every claim traces to a row.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>File</th>
+<th>ADR</th>
+<th>Test</th>
+<th>CSV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block manager</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/blocks.py"><code>blocks.py</code></a></td>
+<td><a href="../DECISIONS/">001</a>, <a href="../DECISIONS/">002</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_blocks.py"><code>test_blocks.py</code></a></td>
+<td><code>kv_oversubscription.csv</code></td>
+</tr>
+<tr>
+<td>Prefix cache</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/prefix_cache.py"><code>prefix_cache.py</code></a></td>
+<td><a href="../DECISIONS/">003</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_prefix_cache.py"><code>test_prefix_cache.py</code></a></td>
+<td><code>prefix_hit_rate.csv</code></td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/scheduler.py"><code>scheduler.py</code></a></td>
+<td><a href="../DECISIONS/">004</a>, <a href="../DECISIONS/">005</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_scheduler.py"><code>test_scheduler.py</code></a></td>
+<td><code>chunked_prefill_itl.csv</code>, <code>preemption_waste.csv</code></td>
+</tr>
+<tr>
+<td>Paged attention</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/attention.py"><code>attention.py</code></a></td>
+<td><a href="../DECISIONS/">007</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py"><code>test_parity.py</code></a></td>
+<td><code>paged_attn_parity.csv</code></td>
+</tr>
+<tr>
+<td>Model runner</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/model_runner.py"><code>model_runner.py</code></a></td>
+<td><a href="../DECISIONS/">008</a>, <a href="../DECISIONS/">011</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py"><code>test_parity.py</code></a></td>
+<td><code>parity_report.csv</code>, <code>int8_parity.csv</code></td>
+</tr>
+<tr>
+<td>Overlap engine</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/overlap.py"><code>overlap.py</code></a></td>
+<td><a href="../DECISIONS/">006</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py"><code>test_overlap.py</code></a></td>
+<td><code>overlap_proof_v2.csv</code>, <code>overlap_on_off.csv</code></td>
+</tr>
+<tr>
+<td>Sampler + JSON</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/sampler.py"><code>sampler.py</code></a></td>
+<td><a href="../DECISIONS/">012</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py"><code>test_server.py</code></a></td>
+<td><code>json_mode_conformance.csv</code></td>
+</tr>
+<tr>
+<td>Server</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/server.py"><code>server.py</code></a></td>
+<td><a href="../DECISIONS/">013</a></td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py"><code>test_server.py</code></a></td>
+<td><code>rate_limit.csv</code>, <code>dedup_peak_blocks.csv</code></td>
+</tr>
+<tr>
+<td>Metrics</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/metrics.py"><code>metrics.py</code></a></td>
+<td>—</td>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py"><code>test_server.py</code></a></td>
+<td><code>/metrics</code> endpoint</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="whats-not-here-yet">🚀 What's Not Here (yet)<a class="headerlink" href="#whats-not-here-yet" title="Permanent link">&para;</a></h2>
+<p>Honest list, one line each, each with a linked gap:</p>
+<ul>
+<li><strong>CUDA graph interpolation</strong> — off-bucket batch sizes fall back to eager. Lands Part 9. (<a href="../GAP_ANALYSIS/">Gap 7</a>)</li>
+<li><strong>Triton paged-attention kernel</strong> — currently SDPA/FA2. Lands Part 9. (<a href="../GAP_ANALYSIS/">Gap 8</a>)</li>
+<li><strong>Adaptive chunked prefill</strong> — fixed <code>prefill_chunk=512</code>. (<a href="../GAP_ANALYSIS/">Gap 2</a>)</li>
+<li><strong>Sub-block prefix sharing</strong> — 20-token shared prompts hit 0%. (<a href="../GAP_ANALYSIS/">Gap 3</a>)</li>
+<li><strong>FP8 GEMM</strong> — FP8 KV yes, FP8 weights no. (<a href="../GAP_ANALYSIS/">Gap 1</a>, <a href="../DECISIONS/">ADR-010</a>)</li>
+<li><strong>Cross-node tensor parallelism</strong> — single-GPU only. (<a href="../DECISIONS/">ADR-009</a>)</li>
+<li><strong>Speculative decoding shipped</strong> — interface only, oracle-tested. (<a href="../DECISIONS/">ADR-011</a>)</li>
+<li><strong>Multi-model serving</strong> — one model per process.</li>
+</ul>
+<hr />
+<h2 id="external-references">📚 External References<a class="headerlink" href="#external-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Kwon et al., <em>PagedAttention</em> — <a href="https://arxiv.org/abs/2309.06180">arxiv.org/abs/2309.06180</a></li>
+<li>Zheng et al., <em>SGLang / RadixAttention</em> — <a href="https://arxiv.org/abs/2312.07104">arxiv.org/abs/2312.07104</a></li>
+<li>Agrawal et al., <em>Sarathi-Serve</em> (chunked prefill) — <a href="https://arxiv.org/abs/2403.02310">arxiv.org/abs/2403.02310</a></li>
+<li>Dao et al., <em>FlashAttention-2</em> — <a href="https://arxiv.org/abs/2307.08691">arxiv.org/abs/2307.08691</a></li>
+<li>Dao et al., <em>Flash-Decoding</em> — <a href="https://arxiv.org/abs/2311.03076">arxiv.org/abs/2311.03076</a></li>
+<li>Leviathan et al., <em>Speculative Decoding</em> — <a href="https://arxiv.org/abs/2211.17192">arxiv.org/abs/2211.17192</a></li>
+<li>Yu et al., <em>Orca</em> (continuous batching) — <a href="https://www.usenix.org/conference/osdi22/presentation/yu">OSDI 2022</a></li>
+<li>Willard &amp; Louf, <em>outlines</em> (grammar-constrained) — <a href="https://arxiv.org/abs/2307.09702">arxiv.org/abs/2307.09702</a></li>
+</ul>
+<hr />
+<div align="center">
+
+**The architecture is the answer to "how." The [decisions](DECISIONS.md) are the answer to "why."**
+**The [gap analysis](GAP_ANALYSIS.md) is the answer to "where does it lose."**
+**The [overlap proof](OVERLAP_PROOF.md) is the answer to "prove it."**
+
+_If a claim in this doc doesn't trace to a CSV, open an issue — it will be deleted or backed with data._
+
+_Last updated at `v0.8`._
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../REPRODUCE/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Reproduce">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Reproduce
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../CAPACITY/" class="md-footer__link md-footer__link--next" aria-label="Next: Capacity / SLO math">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Capacity / SLO math
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

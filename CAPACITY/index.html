@@ -1,0 +1,756 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../ARCHITECTURE/">
+      
+      
+        <link rel="next" href="../DECISIONS/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>Capacity / SLO math - miniserve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#capacity-turning-an-slo-into-a-concurrency-number" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="miniserve" class="md-header__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            miniserve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Capacity / SLO math
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="miniserve" class="md-nav__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    miniserve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REPRODUCE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reproduce
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Capacity / SLO math
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Capacity / SLO math
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-slo-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. The SLO math
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. The search
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measured-results-this-machine-cpu-fp32-qwen25-05b" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Measured results (this machine, CPU fp32, Qwen2.5-0.5B)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-it-against-your-workload" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Running it against your workload
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cost-per-million-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Cost per million tokens
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Caveats
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GAP_ANALYSIS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gap analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../OVERLAP_PROOF/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlap proof
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-slo-math" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. The SLO math
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. The search
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-measured-results-this-machine-cpu-fp32-qwen25-05b" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Measured results (this machine, CPU fp32, Qwen2.5-0.5B)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-running-it-against-your-workload" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Running it against your workload
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cost-per-million-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Cost per million tokens
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Caveats
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="capacity-turning-an-slo-into-a-concurrency-number">CAPACITY — turning an SLO into a concurrency number<a class="headerlink" href="#capacity-turning-an-slo-into-a-concurrency-number" title="Permanent link">&para;</a></h1>
+<p><code>bench/capacity_planner.py</code> answers one question:</p>
+<blockquote>
+<p>Given a latency SLO and a workload shape, <strong>what is the largest concurrency
+this engine sustains — measured, not modeled?</strong></p>
+</blockquote>
+<p>The answer is written to <code>bench/data/slo_capacity.csv</code> and plotted in
+<code>bench/data/slo_capacity.png</code>.</p>
+<hr />
+<h2 id="1-the-slo-math">1. The SLO math<a class="headerlink" href="#1-the-slo-math" title="Permanent link">&para;</a></h2>
+<p>Two budgets, both on <strong>P99 over the request population</strong>:</p>
+<ul>
+<li><strong>P99 TTFT</strong> — time from request arrival to its first generated token.
+  Under sequential admission this includes the prefills of earlier requests,
+  so it captures queueing, not just kernel time.</li>
+<li><strong>P99 ITL</strong> — per-decode-step gap. P99 (not P50) is what a chat UI feels as
+  a stall.</li>
+</ul>
+<p>Empirical quantile: sort the samples and take index
+<code>round(0.99 * (n - 1))</code>. With one measurement per config, <code>n</code> is the number
+of requests/steps in that run; the planner inherits whatever <code>run_point</code>
+computed.</p>
+<p>A concurrency <code>c</code> <strong>passes</strong> iff <code>ttft_p99 &lt;= slo_ttft</code> <strong>and</strong>
+<code>itl_p99 &lt;= slo_itl</code>.</p>
+<h2 id="2-the-search">2. The search<a class="headerlink" href="#2-the-search" title="Permanent link">&para;</a></h2>
+<pre><code>probe 1, 2, 4, 8, ...            # doubling ladder, stop at first failure
+binary-search the gap            # measure midpoints until gap == 1
+                                # or --max-measurements is spent
+</code></pre>
+<p>Every probe is a real <code>PagedEngine.run_point(c, isl, osl)</code>: sequential
+prefill, batched paged decode, real KV allocations. There is no analytical
+model, no extrapolation, and no fitted curve. The returned
+<code>max_concurrency</code> is therefore a <strong>measured lower bound</strong> at the resolution
+the budget allowed.</p>
+<p><code>--from-csv bench/data/all_results.csv</code> skips the model and reuses an
+already-committed sweep — this is how the shipped CSV rows are reproducible
+without burning 10 minutes of CPU per row.</p>
+<h2 id="3-measured-results-this-machine-cpu-fp32-qwen25-05b">3. Measured results (this machine, CPU fp32, Qwen2.5-0.5B)<a class="headerlink" href="#3-measured-results-this-machine-cpu-fp32-qwen25-05b" title="Permanent link">&para;</a></h2>
+<p>From <code>bench/data/slo_capacity.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>SLO (p99 TTFT / p99 ITL)</th>
+<th>workload</th>
+<th style="text-align: right;">max concurrency</th>
+<th style="text-align: right;">throughput (tok/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 ms / 50 ms</td>
+<td>isl=512, osl=128</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>40 000 ms / 4 000 ms</td>
+<td>isl=512, osl=64</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.834</td>
+</tr>
+<tr>
+<td>100 000 ms / 16 000 ms</td>
+<td>isl=512, osl=64</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.601</td>
+</tr>
+<tr>
+<td>20 000 ms / 2 000 ms</td>
+<td>isl=128, osl=32</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.195</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The first row is the important one.</strong> A production-shaped SLO (sub-second
+TTFT, 50 ms ITL) admits <strong>zero</strong> requests on this hardware: the measured
+<code>c=1</code> point is 23 375 ms TTFT / 957 ms ITL. Reporting <code>0</code> instead of a
+plausible-looking <code>24</code> is the whole point of the planner. On a GPU the same
+command would return a real number; on this box the honest answer is "not
+this hardware".</p>
+<p>Note the non-monotonic throughput (c=2: 1.83, c=4: 1.60 tok/s): four rows on
+four physical cores thrash. Throughput is a measured curve, not an
+assumption.</p>
+<h2 id="4-running-it-against-your-workload">4. Running it against your workload<a class="headerlink" href="#4-running-it-against-your-workload" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash"># live measurement: loads the model, measures each probe
+python bench/capacity_planner.py \
+  --slo-ttft 500 --slo-itl 50 --isl 512 --osl 128 \
+  --max-concurrency 32 --max-measurements 6 --append
+
+# reuse a committed sweep (no model load)
+python bench/capacity_planner.py --from-csv bench/data/all_results.csv \
+  --slo-ttft 40000 --slo-itl 4000 --isl 512 --osl 64 --append
+</code></pre>
+<p>Flags: <code>--isl/--osl</code> define the workload; <code>--max-concurrency</code> caps the
+ladder; <code>--max-measurements</code> caps model runs (default 6 — each one is
+expensive on CPU); <code>--append</code> keeps earlier rows and replaces an identical
+(SLO, workload) row.</p>
+<h2 id="5-cost-per-million-tokens">5. Cost per million tokens<a class="headerlink" href="#5-cost-per-million-tokens" title="Permanent link">&para;</a></h2>
+<p>If <code>GPU_HOURLY_USD</code> is set, every <code>all_results.csv</code> row carries</p>
+<pre><code>cost_per_1m_tokens = GPU_HOURLY_USD / (throughput_tok_s * 3600) * 1e6
+</code></pre>
+<p>The committed CSV contains one row priced at <strong>2.50 USD/h</strong> (a hypothetical
+GPU rate, used only to exercise the pipeline) on the CPU device:
+2.178 tok/s → <strong>318.89 USD per 1M tokens</strong>. On CPU that figure is
+meaningless as a market price — it is there because the column must be
+proven to exist, and because the arithmetic is checkable by hand. It is
+labelled <code>device=cpu</code> and <code>gpu_hourly_usd=2.5</code> in the CSV.</p>
+<h2 id="6-caveats">6. Caveats<a class="headerlink" href="#6-caveats" title="Permanent link">&para;</a></h2>
+<ul>
+<li>CPU-only box, fp32 weights, no tensor cores: absolute numbers do not
+  transfer to any GPU.</li>
+<li>Run-to-run noise on this host is ±20%. The regression gate tolerances
+  (5% throughput, 10% latency) are GPU-calibrated; treat CPU CI gate runs as
+  smoke checks, not as evidence of stability.</li>
+<li>The FastAPI server is a stub generator; all capacity numbers come from the
+  in-process engine (<code>source=engine</code>).</li>
+<li><code>pynvml</code> is optional: without it <code>power_w</code> and <code>tokens_per_joule</code> are
+  blank, and nothing fails.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../ARCHITECTURE/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../DECISIONS/" class="md-footer__link md-footer__link--next" aria-label="Next: Decisions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Decisions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

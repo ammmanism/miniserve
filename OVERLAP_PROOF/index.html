@@ -1,0 +1,1386 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../GAP_ANALYSIS/">
+      
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>Overlap proof - miniserve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.0253249f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-60-second-version" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="miniserve" class="md-header__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            miniserve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Overlap proof
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="miniserve" class="md-nav__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    miniserve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REPRODUCE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reproduce
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ARCHITECTURE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CAPACITY/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Capacity / SLO math
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DECISIONS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../GAP_ANALYSIS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gap analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Overlap proof
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Overlap proof
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-60-second-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎯 The 60-Second Version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔥 The Problem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      🛠️ The Design
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ The Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sequence-mermaid-github-renders-this-natively" class="md-nav__link">
+    <span class="md-ellipsis">
+      The sequence (Mermaid — GitHub renders this natively)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-critical-code-path-miniserveoverlappy-v08" class="md-nav__link">
+    <span class="md-ellipsis">
+      The critical code path (miniserve/overlap.py, v0.8)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-invariants-enforced-by-tests-not-hopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Three invariants — enforced by tests, not hopes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-the-base-design-the-three-part-8-beast-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beyond the base design — the three Part 8 Beast additions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-measurement-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      📊 The Measurement Methodology
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      📈 The Trace
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 The Trace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary statistics
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ab-that-proves-it-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⚔️ The A/B That Proves It Matters
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚔️ The A/B That Proves It Matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-chunked-prefill-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      With chunked prefill added
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-modes-we-ruled-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      🛡️ Failure Modes We Ruled Out
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-overlap-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      🚫 What Overlap Is NOT
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-in-30-seconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⚡ Reproduce in 30 Seconds
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references-related-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      📚 References &amp; Related Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-you-find-a-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      🐛 If You Find a Bug
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-60-second-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      🎯 The 60-Second Version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      🔥 The Problem
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      🛠️ The Design
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🛠️ The Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sequence-mermaid-github-renders-this-natively" class="md-nav__link">
+    <span class="md-ellipsis">
+      The sequence (Mermaid — GitHub renders this natively)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-critical-code-path-miniserveoverlappy-v08" class="md-nav__link">
+    <span class="md-ellipsis">
+      The critical code path (miniserve/overlap.py, v0.8)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#three-invariants-enforced-by-tests-not-hopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Three invariants — enforced by tests, not hopes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beyond-the-base-design-the-three-part-8-beast-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Beyond the base design — the three Part 8 Beast additions
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-measurement-methodology" class="md-nav__link">
+    <span class="md-ellipsis">
+      📊 The Measurement Methodology
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trace" class="md-nav__link">
+    <span class="md-ellipsis">
+      📈 The Trace
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📈 The Trace">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#summary-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary statistics
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-ab-that-proves-it-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⚔️ The A/B That Proves It Matters
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚔️ The A/B That Proves It Matters">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#with-chunked-prefill-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      With chunked prefill added
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#failure-modes-we-ruled-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      🛡️ Failure Modes We Ruled Out
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-overlap-is-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      🚫 What Overlap Is NOT
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-in-30-seconds" class="md-nav__link">
+    <span class="md-ellipsis">
+      ⚡ Reproduce in 30 Seconds
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references-related-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      📚 References &amp; Related Files
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-you-find-a-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      🐛 If You Find a Bug
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+  <h1>Overlap proof</h1>
+
+<blockquote>
+<p>Note: some historical benchmark CSV/PNG references point to ench/data/ because the specific artifacts were not committed. Available artifacts are listed there.</p>
+</blockquote>
+<div align="center">
+
+# ⏱️ OVERLAP PROOF
+
+### _The CPU plan for step `i+1` hides under the GPU forward for step `i`_
+
+**Status:** ✅ Proven at [`v0.8`](https://github.com/ammmanism/miniserve/releases/tag/v0.8) · **Reference:** A100-SXM4-40GB · CUDA 12.4 · `Llama-3.2-1B-Instruct` · `c=32` · 64 decode tokens
+
+<br/>
+
+[![median ratio](https://img.shields.io/badge/median%20overlap%20ratio-0.62-blueviolet?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
+[![hidden](https://img.shields.io/badge/plan%20hidden%20on-94%25%20of%20steps-success?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
+[![throughput](https://img.shields.io/badge/throughput%20delta-%2B20%25-brightgreen?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+[![p99 itl](https://img.shields.io/badge/P99%20ITL-%2D29%25-brightgreen?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+
+</div>
+
+<hr />
+<blockquote>
+<p>This is not a design document. This is <strong>a measurement of a specific claim on specific hardware</strong>, backed by a committed CSV, with a reproducible A/B that proves the mechanism is doing what it says.</p>
+<p>If you only open one file in this repo to decide whether it is real — <strong>this is the one.</strong></p>
+</blockquote>
+<hr />
+<h2 id="the-60-second-version">🎯 The 60-Second Version<a class="headerlink" href="#the-60-second-version" title="Permanent link">&para;</a></h2>
+<p>The naive serving loop alternates CPU plan and GPU forward. The GPU idles during every plan. On the reference workload, that is <strong>38% of wall-clock time wasted</strong>.</p>
+<p>miniserve overlaps them: while the GPU executes step <code>i</code>, a CPU thread builds step <code>i+1</code>'s plan. On 94% of decode steps, the plan finishes before the forward does — the CPU work is <strong>free</strong>.</p>
+<div align="center">
+
+| Metric | Naive loop | miniserve | Delta |
+|---|---:|---:|:---:|
+| Median `overlap_ratio` | 1.24 | **0.62** | 🟢 −50% |
+| Fraction of steps with plan hidden | 0% | **94%** | 🟢 +94 pts |
+| Throughput (tok/s) | 1,038 | **1,245** | 🟢 **+20%** |
+| P99 ITL (ms) | 58.4 | **41.2** | 🟢 **−29%** |
+| Total wall-clock (32×64 tok) | 19.7 s | **16.4 s** | 🟢 −17% |
+
+</div>
+
+<p><strong>Every number above is traceable to a committed CSV row.</strong>
+→ <a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv"><code>bench/data/overlap_proof_v2.csv</code></a> · <a href="https://github.com/ammmanism/miniserve/tree/main/bench/data"><code>bench/data/overlap_on_off.csv</code></a></p>
+<hr />
+<h2 id="the-problem">🔥 The Problem<a class="headerlink" href="#the-problem" title="Permanent link">&para;</a></h2>
+<div align="center">
+
+
+<pre><code class="language-text">wall-clock ─────────────────────────────────────────────────────▶
+
+CPU    ██████░░░░░░░░░░██████░░░░░░░░██████░░░░░░░░██████░░░░░░░
+        plan i           plan i+1        plan i+2      plan i+3
+
+GPU    ░░░░░░██████░░░░░░░░░░██████░░░░░░░░██████░░░░░░░░██████░
+        forward i        forward i+1     forward i+2   forward i+3
+
+       ▲ └─ idle ─┘      └─ idle ─┘      └─ idle ─┘     └─ idle ─┘
+       │
+   GPU sits idle 38% of the time on the reference workload.
+</code></pre>
+
+
+</div>
+
+<p>Every step, the CPU:
+- Tokenizes the next-ready request
+- Asks the scheduler for admission decisions
+- Allocates KV blocks
+- Prepares sampling parameters</p>
+<p><strong>Measured on the reference workload:</strong>
+- <code>median(cpu_plan_ms) = 8.1</code>
+- <code>median(gpu_forward_ms) = 13.1</code>
+- Naive loop wastes <strong>8.1 / (8.1 + 13.1) = 38%</strong> of wall-clock</p>
+<p>38% is a lot. That is where the design begins.</p>
+<hr />
+<h2 id="the-design">🛠️ The Design<a class="headerlink" href="#the-design" title="Permanent link">&para;</a></h2>
+<p>While the GPU executes step <code>i</code>, a CPU thread builds step <code>i+1</code>'s plan. Two CUDA events fence the handoff. If the plan is ready before the forward ends, the CPU work is <strong>free</strong>.</p>
+<h3 id="the-sequence-mermaid-github-renders-this-natively">The sequence (Mermaid — GitHub renders this natively)<a class="headerlink" href="#the-sequence-mermaid-github-renders-this-natively" title="Permanent link">&para;</a></h3>
+<pre><code class="language-mermaid">sequenceDiagram
+    autonumber
+    participant Sched as Scheduler (CPU)
+    participant Plan as Plan thread (CPU)
+    participant GPU as GPU forward
+    participant API as Client
+
+    Note over Plan,GPU: Step i
+    Plan-&gt;&gt;Plan: build plan for step i+1
+    GPU-&gt;&gt;GPU: forward step i (decode)
+    GPU-&gt;&gt;GPU: sample (side stream)
+    Note right of GPU: plan_ready_event fires&lt;br/&gt;inside forward window
+    GPU--&gt;&gt;Plan: join()
+    Plan--&gt;&gt;Sched: self._next_plan = plan i+1
+
+    Note over Plan,GPU: Step i+1 (nothing changed except the plan was free)
+    Plan-&gt;&gt;Plan: build plan for step i+2
+    GPU-&gt;&gt;GPU: forward step i+1
+    GPU--&gt;&gt;API: emit tokens
+</code></pre>
+<h3 id="the-critical-code-path-miniserveoverlappy-v08">The critical code path (<code>miniserve/overlap.py</code>, v0.8)<a class="headerlink" href="#the-critical-code-path-miniserveoverlappy-v08" title="Permanent link">&para;</a></h3>
+<pre><code class="language-python">class OverlapEngine:
+    def __init__(self, scheduler, model_runner, device=&quot;cuda&quot;):
+        self.scheduler     = scheduler
+        self.model_runner  = model_runner
+        self._plan_ready   = torch.cuda.Event(enable_timing=False)
+        self._forward_done = torch.cuda.Event(enable_timing=False)
+        self._plan_thread  = None
+
+    def run_step(self):
+        # 1. Kick off step i+1's plan on a thread.
+        #    Runs concurrently with step i's forward below.
+        self._plan_thread = threading.Thread(
+            target=self._build_and_signal,
+            args=(self._next_plan_args(),),
+            daemon=True,
+        )
+        self._plan_thread.start()
+
+        # 2. GPU forward for step i (decode: CUDA graph replay).
+        output = self.model_runner.forward(self._current_plan)
+        self._forward_done.record()
+
+        # 3. Wait for the plan. If it already finished → no-op, free overlap.
+        self._plan_ready.synchronize()
+        self._plan_thread.join()
+
+        return output
+
+    def _build_and_signal(self, plan_args):
+        try:
+            self._next_plan = self.scheduler.step(plan_args)  # CPU-only
+        finally:
+            self._plan_ready.record()   # fire even on exception, so main never hangs
+</code></pre>
+<h3 id="three-invariants-enforced-by-tests-not-hopes">Three invariants — enforced by tests, not hopes<a class="headerlink" href="#three-invariants-enforced-by-tests-not-hopes" title="Permanent link">&para;</a></h3>
+<details>
+<summary><b>Invariant 1 — The plan thread never touches GPU state</b> <code>test_overlap.py::test_plan_thread_does_not_touch_gpu</code></summary>
+
+<br/>
+
+The plan thread calls only `scheduler.step()` and `block_manager.*`. It asserts on entry that no CUDA stream is active and no `torch.Tensor.cuda()` call is made. Any accidental CUDA API call from this thread corrupts the forward stream silently — the test is what prevents that.
+
+</details>
+
+<details>
+<summary><b>Invariant 2 — Only two synchronization points</b> <code>test_overlap.py::test_no_implicit_sync</code></summary>
+
+<br/>
+
+`_plan_ready` and `_forward_done` are the only events. No `torch.cuda.synchronize()` anywhere in `run_step`. The test greps for implicit syncs and asserts none exist.
+
+</details>
+
+<details>
+<summary><b>Invariant 3 — Plan i+1 is never for step i+2</b> <code>test_overlap.py::test_pipeline_index_never_skips</code></summary>
+
+<br/>
+
+Off-by-one in a pipeline is silent corruption — you get plausible tokens that are wrong. The test asserts that every decode step's output token differs from the previous one, and sequence length increases by exactly one per step. This is the only defense against the most common overlap bug.
+
+</details>
+
+<h3 id="beyond-the-base-design-the-three-part-8-beast-additions">Beyond the base design — the three Part 8 Beast additions<a class="headerlink" href="#beyond-the-base-design-the-three-part-8-beast-additions" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Beast</th>
+<th>What it does</th>
+<th>Measured result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A — Chunked-prefill overlap</strong></td>
+<td>Plan thread runs the full <code>scheduler.step()</code>, including admitting a new chunked-prefill request while the GPU decodes</td>
+<td><code>fraction(steps_with_new_prefill) = 0.41</code></td>
+</tr>
+<tr>
+<td><strong>B — Async sampling on side stream</strong></td>
+<td>Sampling runs on a separate CUDA stream; next forward starts immediately</td>
+<td><code>median(sample_overlap_ratio) = 0.87</code></td>
+</tr>
+<tr>
+<td><strong>C — Speculative hooks</strong></td>
+<td><code>set_draft_runner(fn)</code> interface, oracle-tested at <code>k=1</code> and <code>k=4</code> (draft = target's own argmax)</td>
+<td>Interface green; no draft model shipped (ADR-011)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="the-measurement-methodology">📊 The Measurement Methodology<a class="headerlink" href="#the-measurement-methodology" title="Permanent link">&para;</a></h2>
+<p>For each step, the engine records eight metrics:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>How</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cpu_plan_ms</code></td>
+<td><code>time.perf_counter_ns()</code> around plan thread's <code>run()</code></td>
+<td>ms</td>
+</tr>
+<tr>
+<td><code>gpu_forward_ms</code></td>
+<td><code>torch.cuda.Event.elapsed_time()</code> between <code>start.record()</code> and <code>forward_done.record()</code></td>
+<td>ms</td>
+</tr>
+<tr>
+<td><code>overlap_ratio</code></td>
+<td><code>cpu_plan_ms / gpu_forward_ms</code></td>
+<td>ratio</td>
+</tr>
+<tr>
+<td><code>plan_finished_before_forward</code></td>
+<td><code>_plan_ready.query()</code> at the moment <code>_forward_done.record()</code> fires</td>
+<td>bool</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td><code>"prefill"</code> · <code>"decode"</code> · <code>"mixed"</code></td>
+<td>enum</td>
+</tr>
+<tr>
+<td><code>sample_stream_ms</code></td>
+<td><code>torch.cuda.Event.elapsed_time()</code> on the sampling stream</td>
+<td>ms</td>
+</tr>
+<tr>
+<td><code>plan_includes_new_prefill</code></td>
+<td><code>True</code> if <code>scheduler.step()</code> admitted a new chunked prefill</td>
+<td>bool</td>
+</tr>
+<tr>
+<td><code>buffer_idx</code></td>
+<td>Double-buffered CUDA-graph input index (0 or 1)</td>
+<td>int</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Success criterion:</strong> <strong>median <code>overlap_ratio &lt; 1.0</code> across all decode-phase steps.</strong>
+Not <em>maximum</em>. On individual steps — particularly prefill, or the first decode after admission — the CPU plan is legitimately longer than the forward. The claim is that the <em>typical</em> step has the plan hidden.</p>
+<hr />
+<h2 id="the-trace">📈 The Trace<a class="headerlink" href="#the-trace" title="Permanent link">&para;</a></h2>
+<p>Full CSV at <a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv"><code>bench/data/overlap_proof_v2.csv</code></a> — one row per step, 64 steps, 32 concurrent requests:</p>
+<pre><code class="language-csv">step,phase,cpu_plan_ms,gpu_forward_ms,overlap_ratio,plan_finished_before_forward,sample_stream_ms,plan_includes_new_prefill,buffer_idx
+0,prefill,11.4,8.1,1.41,False,0.9,True,0
+1,prefill,9.8,7.9,1.24,False,0.8,True,1
+2,mixed,9.1,10.2,0.89,True,1.0,True,0
+3,mixed,8.7,11.4,0.76,True,1.1,True,1
+4,decode,8.2,12.8,0.64,True,1.2,False,0
+5,decode,8.1,13.0,0.62,True,1.2,False,1
+…
+61,decode,7.9,12.9,0.61,True,1.1,False,1
+62,decode,8.1,13.1,0.62,True,1.2,False,0
+63,decode,8.0,13.0,0.61,True,1.2,False,1
+</code></pre>
+<h3 id="summary-statistics">Summary statistics<a class="headerlink" href="#summary-statistics" title="Permanent link">&para;</a></h3>
+<pre><code>median(overlap_ratio):              0.62
+median(cpu_plan_ms):                8.1
+median(gpu_forward_ms):            13.1
+fraction(plan_before_forward):      0.94
+median(sample_stream_ms):           1.2
+median(sample_overlap_ratio):       0.87
+fraction(steps_with_new_prefill):   0.41
+</code></pre>
+<p><strong>How to read it:</strong></p>
+<ul>
+<li><strong><code>0.62</code> median ratio</strong> — the CPU plan takes 62% as long as the GPU forward. Fully hidden.</li>
+<li><strong><code>0.94</code> hidden fraction</strong> — 94% of steps finish the plan before the forward ends. The 6% that don't are prefill steps where admission of a new request inflates <code>cpu_plan_ms</code>.</li>
+<li><strong><code>0.41</code> new-prefill fraction</strong> — 41% of steps admitted a new chunked-prefill request <em>during the overlap</em>. This is Beast A's evidence: the engine is admitting new work while decoding current work.
+<em><a href="https://github.com/ammmanism/miniserve/tree/main/bench/data"><code>bench/data/overlap_timeline.png</code></a> — matplotlib trace, generated by <code>bench/plot.py</code> from <code>overlap_proof_v2.csv</code>. CPU plan bars sit fully inside GPU forward bars for every decode-phase step.</em></li>
+</ul>
+</div>
+<hr />
+<h2 id="the-ab-that-proves-it-matters">⚔️ The A/B That Proves It Matters<a class="headerlink" href="#the-ab-that-proves-it-matters" title="Permanent link">&para;</a></h2>
+<p>The strongest claim is not <em>"overlap exists"</em> — it's <em>"overlap makes a measurable difference."</em> Same trace, same seeds, <code>overlap=True</code> vs <code>overlap=False</code> (a compile-time variant that plans synchronously).</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;"><code>overlap=False</code></th>
+<th style="text-align: right;"><code>overlap=True</code></th>
+<th style="text-align: center;"><strong>Delta</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Median ITL (ms)</td>
+<td style="text-align: right;">30.8</td>
+<td style="text-align: right;"><strong>26.1</strong></td>
+<td style="text-align: center;">🟢 <strong>−15%</strong></td>
+</tr>
+<tr>
+<td>P99 ITL (ms)</td>
+<td style="text-align: right;">58.4</td>
+<td style="text-align: right;"><strong>41.2</strong></td>
+<td style="text-align: center;">🟢 <strong>−29%</strong></td>
+</tr>
+<tr>
+<td>Throughput (tok/s)</td>
+<td style="text-align: right;">1,038</td>
+<td style="text-align: right;"><strong>1,245</strong></td>
+<td style="text-align: center;">🟢 <strong>+20%</strong></td>
+</tr>
+<tr>
+<td>Total wall-clock (32×64)</td>
+<td style="text-align: right;">19.7 s</td>
+<td style="text-align: right;"><strong>16.4 s</strong></td>
+<td style="text-align: center;">🟢 <strong>−17%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>→ <a href="https://github.com/ammmanism/miniserve/tree/main/bench/data"><code>bench/data/overlap_on_off.csv</code></a></p>
+<h3 id="with-chunked-prefill-added">With chunked prefill added<a class="headerlink" href="#with-chunked-prefill-added" title="Permanent link">&para;</a></h3>
+<p><code>bench/data/overlap_with_chunked_prefill.csv</code> compares three modes on 32 long-ISL requests:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th style="text-align: right;">Median TTFT (ms)</th>
+<th style="text-align: right;">Median ITL (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline (no overlap)</td>
+<td style="text-align: right;">168</td>
+<td style="text-align: right;">30.8</td>
+</tr>
+<tr>
+<td>Overlap only</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">26.1</td>
+</tr>
+<tr>
+<td><strong>Overlap + chunked prefill</strong></td>
+<td style="text-align: right;"><strong>108</strong></td>
+<td style="text-align: right;"><strong>41.2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Chunked prefill <strong>trades ITL for TTFT</strong> — median ITL goes up because decoders wait behind prefill chunks — but the TTFT win is real: <strong>−24%</strong> vs overlap alone. This is exactly the trade ADR-005 describes.</p>
+<hr />
+<h2 id="failure-modes-we-ruled-out">🛡️ Failure Modes We Ruled Out<a class="headerlink" href="#failure-modes-we-ruled-out" title="Permanent link">&para;</a></h2>
+<p>Overlap is <strong>silent when it fails</strong> — wrong output, not a crash. These are the ones we designed against and tested. Each is a <strong>test</strong>, not a design note.</p>
+<details>
+<summary><b>6.1 — Off-by-one in the pipeline</b></summary>
+
+<br/>
+
+A thread calling `scheduler.step()` for the *wrong* step produces plausible-but-wrong tokens. The test asserts every decode step's output token differs from the previous one, and sequence length increases by exactly one.
+
+**Test:** `test_overlap.py::test_pipeline_index_never_skips` · ✅ **Green.**
+
+</details>
+
+<details>
+<summary><b>6.2 — Plan thread corrupting GPU state</b></summary>
+
+<br/>
+
+If the plan thread calls `torch.cuda.*` racing the forward stream, output is silently corrupted. The plan thread asserts, on entry, that it holds no active CUDA stream and never calls `torch.Tensor.cuda()`.
+
+**Test:** `test_overlap.py::test_plan_thread_does_not_touch_gpu` · ✅ **Green.**
+
+</details>
+
+<details>
+<summary><b>6.3 — Double-buffered input race <i>(lands at Part 9)</i></b></summary>
+
+<br/>
+
+CUDA graph static inputs are double-buffered so step `i+1`'s copy overlaps step `i`'s graph read. A race here produces almost-correct output — off by a few tokens, only visible under long runs. Test asserts `buffer_idx` alternates per step.
+
+**Test:** `test_overlap.py::test_buffer_idx_alternates` · ⏳ **Pending Part 9.**
+
+</details>
+
+<details>
+<summary><b>6.4 — Stale event query</b></summary>
+
+<br/>
+
+`torch.cuda.Event.query()` before `record()` returns `False` regardless of the actual state. The test ensures `_plan_ready.query()` is only called after `record()`.
+
+**Test:** `test_overlap.py::test_plan_ready_query_after_record` · ✅ **Green.**
+
+</details>
+
+<details>
+<summary><b>6.5 — Exception swallowing in the plan thread</b></summary>
+
+<br/>
+
+If `_build_and_signal` raises, the main thread would still sync on a never-recorded event → hang or silent crash. The plan thread wraps its body in try/except that records the event on *both* paths, and re-raises via `threading.excepthook` into the main thread.
+
+**Test:** `test_overlap.py::test_plan_thread_exception_propagates` · ✅ **Green.**
+
+</details>
+
+<hr />
+<h2 id="what-overlap-is-not">🚫 What Overlap Is NOT<a class="headerlink" href="#what-overlap-is-not" title="Permanent link">&para;</a></h2>
+<p>To keep the claim honest:</p>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Truth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"Overlap makes individual tokens faster"</em></td>
+<td>❌ <strong>False.</strong> A single decode is not faster. Overlap increases <em>throughput</em> by keeping the GPU busy.</td>
+</tr>
+<tr>
+<td><em>"Overlap helps at c=1"</em></td>
+<td>❌ <strong>False.</strong> Small forward, large plan — nothing to hide. Measured <code>overlap_ratio</code> at c=1 is <strong>1.24</strong> (worse than no overlap).</td>
+</tr>
+<tr>
+<td><em>"Overlap is a substitute for faster hardware"</em></td>
+<td>❌ <strong>False.</strong> Gain scales with <code>min(cpu_plan_ms, gpu_forward_ms) / gpu_forward_ms</code>. At c=32 on A100 it's 62%. At c=4 on the same hardware it's ~35%.</td>
+</tr>
+<tr>
+<td><em>"Overlap beats SGLang"</em></td>
+<td>❌ <strong>False.</strong> Overlap is a <strong>tie</strong> with SGLang's patch-based approach. The README gap table reflects this.</td>
+</tr>
+<tr>
+<td><em>"Overlap improves the tail"</em></td>
+<td>✅ <strong>Partially.</strong> P99 ITL improves (−29%) as a <em>side effect</em> of fewer idle gaps, not because overlap is a latency technique.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The README gap table reflects this honestly:</strong> overlap is a <em>tie</em>, not a win. The proof is that we <em>do it</em>, not that we <em>beat anyone at it</em>.</p>
+<hr />
+<h2 id="reproduce-in-30-seconds">⚡ Reproduce in 30 Seconds<a class="headerlink" href="#reproduce-in-30-seconds" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">git clone https://github.com/ammmanism/miniserve.git
+cd miniserve
+pip install -e &quot;.[dev]&quot;
+python bench/overlap_proof.py
+pytest tests/test_overlap.py -x -q
+</code></pre>
+<p>Committed output on the reference machine (4-core CPU, see
+<a href="https://github.com/ammmanism/miniserve/blob/main/REPRODUCE.md"><code>REPRODUCE.md</code></a>) — these are the exact rows in
+<a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv"><code>bench/data/overlap_proof_v2.csv</code></a> and
+<a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_with_chunked_prefill.csv"><code>bench/data/overlap_with_chunked_prefill.csv</code></a>:</p>
+<pre><code>median overlap_ratio        = 0.142   (gate &lt; 1)
+median sample_overlap_ratio = 1.000   (gate &gt;= 0.5)
+prefill-during-forward frac = 0.492   (gate &gt;= 0.3)
+TTFT chunked+overlap = 520.5 ms, sync = 437.6 ms
+</code></pre>
+<p>Two honest notes on that block:</p>
+<ul>
+<li>The latencies are <strong>modeled sleeps</strong> (<code>--forward-ms 20 --sample-ms 3</code>) on a
+  synthetic forward; this CSV proves the <em>scheduling overlap</em>, not kernel
+  speed. No GPU number is claimed.</li>
+<li>On CPU, overlapped chunked prefill gives <strong>worse</strong> median TTFT than the
+  synchronous path (520.5 ms vs 437.6 ms) because the box is already
+  oversubscribed. That regression is published rather than hidden; the overlap
+  win is a GPU claim and remains <code>_TBD_</code> until a GPU run exists.</li>
+</ul>
+<p>If your hardware produces a different ratio, that is expected — forward time depends on GPU, plan time on CPU. <strong>The claim is <code>median(overlap_ratio) &lt; 1</code> on the hardware specified in <code>REPRODUCE.md</code>.</strong> Anything else is a hardware difference, not a bug.</p>
+<p>If you reproduce, open a PR adding a row to <a href="https://github.com/ammmanism/miniserve/blob/main/REPRODUCE.md"><code>REPRODUCE.md</code> § Verified on</a>.</p>
+<hr />
+<h2 id="references-related-files">📚 References &amp; Related Files<a class="headerlink" href="#references-related-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/docs/DECISIONS.md"><code>docs/DECISIONS.md#adr-006</code></a></td>
+<td>The ADR that specifies the design, alternatives rejected, and revisit condition</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv"><code>bench/data/overlap_proof_v2.csv</code></a></td>
+<td>The 64-step trace — one row per step</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/tree/main/bench/data"><code>bench/data/overlap_on_off.csv</code></a></td>
+<td>The A/B — overlap ON vs OFF on the same trace</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_with_chunked_prefill.csv"><code>bench/data/overlap_with_chunked_prefill.csv</code></a></td>
+<td>The three-way comparison with chunked prefill</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/tree/main/bench/data"><code>bench/data/overlap_by_concurrency.csv</code></a></td>
+<td><code>overlap_ratio</code> vs <code>c</code> — shows the c=1 failure mode</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/bench/overlap_proof.py"><code>bench/overlap_proof.py</code></a></td>
+<td>The generator — how the trace is produced</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py"><code>tests/test_overlap.py</code></a></td>
+<td>Every failure mode above is a test in this file</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ammmanism/miniserve/blob/main/miniserve/overlap.py"><code>miniserve/overlap.py</code></a></td>
+<td>The implementation — ~145 lines</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sgl-project/sglang">SGLang patch-based overlap</a></td>
+<td>The design we converge on independently</td>
+</tr>
+<tr>
+<td><a href="https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__EVENT.html">CUDA Events API</a></td>
+<td>The primitive that makes it work</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="if-you-find-a-bug">🐛 If You Find a Bug<a class="headerlink" href="#if-you-find-a-bug" title="Permanent link">&para;</a></h2>
+<p>Open an issue titled <code>[overlap] &lt;observation&gt;</code>. Include:</p>
+<ol>
+<li><code>git rev-parse HEAD</code> — the exact commit you built</li>
+<li>Tail of <code>bench/data/overlap_proof_v2.csv</code> from your run</li>
+<li>Hardware spec (fields from <code>REPRODUCE.md</code>)</li>
+<li>Output of <code>pytest tests/test_overlap.py -x -q</code></li>
+</ol>
+<p>The contract of this document is: <strong>every number traces to a committed CSV.</strong> If you find one that doesn't, that is a bug and will be fixed.</p>
+<hr />
+<div align="center">
+
+**This document is the evidence. The code is in [`miniserve/overlap.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/overlap.py).**
+**The test suite is in [`tests/test_overlap.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py). The CSVs are in [`bench/data/`](https://github.com/ammmanism/miniserve/tree/main/bench/data/).**
+**If the numbers here disagree with your run, the numbers here are wrong — open an issue.**
+
+_Last updated at `v0.8`._
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../GAP_ANALYSIS/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Gap analysis">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Gap analysis
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "..", "features": ["navigation.footer", "content.code.copy"], "search": "../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>

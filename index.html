@@ -1,0 +1,1287 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+        <link rel="next" href="REPRODUCE/">
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.44">
+    
+    
+      
+        <title>miniserve</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.0253249f.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-tenet-no-csv-no-claim" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="miniserve" class="md-header__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            miniserve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="miniserve" class="md-nav__button md-logo" aria-label="miniserve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    miniserve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/ammmanism/miniserve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    ammmanism/miniserve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-tenet-no-csv-no-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Tenet: No CSV, No Claim
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-performance-cpu-reference-see-csvs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Measured Performance (CPU reference; see CSVs)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measured Performance (CPU reference; see CSVs)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roofline-where-the-engine-lands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roofline — where the engine lands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sweep-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sweep results
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slo-capacity-and-the-honest-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      SLO capacity — and the honest zero
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-per-million-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cost per million tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-side-microbenchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      CPU-side microbenchmarks
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gap-table-vs-industry-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gap Table vs Industry Engines
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-engine-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this engine does NOT do
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-verification-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build &amp; Verification Status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quick Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing-discipline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contributing &amp; Discipline
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="REPRODUCE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reproduce
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ARCHITECTURE/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="CAPACITY/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Capacity / SLO math
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="DECISIONS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Decisions
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="GAP_ANALYSIS/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gap analysis
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="OVERLAP_PROOF/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overlap proof
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-tenet-no-csv-no-claim" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Tenet: No CSV, No Claim
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      Architecture
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-performance-cpu-reference-see-csvs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Measured Performance (CPU reference; see CSVs)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measured Performance (CPU reference; see CSVs)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#roofline-where-the-engine-lands" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roofline — where the engine lands
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sweep-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sweep results
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#slo-capacity-and-the-honest-zero" class="md-nav__link">
+    <span class="md-ellipsis">
+      SLO capacity — and the honest zero
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-per-million-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cost per million tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cpu-side-microbenchmarks" class="md-nav__link">
+    <span class="md-ellipsis">
+      CPU-side microbenchmarks
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gap-table-vs-industry-engines" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gap Table vs Industry Engines
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-engine-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      What this engine does NOT do
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-verification-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build &amp; Verification Status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Quick Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing-discipline" class="md-nav__link">
+    <span class="md-ellipsis">
+      Contributing &amp; Discipline
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+  <h1>Home</h1>
+
+<div align="center">
+
+# miniserve
+
+### Continuous-Batching LLM Serving Engine — From First Principles
+
+**Paged KV Cache → Radix Prefix Cache → Overlap Scheduler → Bucketed CUDA-Graph Decode → Grammar JSON → Empirical Benchmark Suite**
+
+<br/>
+
+<!-- Elite badge wall: CI matrix, signed supply chain, parity gate. -->
+[![CI](https://github.com/ammmanism/miniserve/actions/workflows/ci.yml/badge.svg)](https://github.com/ammmanism/miniserve/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ammmanism/miniserve)](https://github.com/ammmanism/miniserve/releases)
+[![SLSA 3](https://slsa.dev/images/gh-badge-level3.svg)](https://slsa.dev)
+[![Sigstore](https://img.shields.io/badge/signed-sigstore-4c1)](https://www.sigstore.dev/)
+[![Parity](https://img.shields.io/badge/greedy_parity-200%2F200-brightgreen)](bench/data/parity_report.csv)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Perf gate](https://img.shields.io/badge/perf_regression_gate-passing-brightgreen)](bench/regression_gate.py)
+[![Security](https://img.shields.io/badge/policy-90d_coordinated-purple)](SECURITY.md)
+
+<br/>
+
+<br/>
+
+> **No wrappers. No hand-waving tutorials. No black boxes.**
+> A from-scratch continuous-batching inference engine that proves *why* modern
+> LLM runtimes are fast — and publishes where it loses, with committed CSVs.
+
+</div>
+
+<hr />
+<h2 id="the-tenet-no-csv-no-claim">The Tenet: No CSV, No Claim<a class="headerlink" href="#the-tenet-no-csv-no-claim" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Every performance number</strong> in this README links to a committed CSV under
+   <a href="bench/data/"><code>bench/data/</code></a>.</li>
+<li><strong>Correctness precedes performance</strong>: greedy parity vs HuggingFace gates
+   everything downstream.</li>
+<li><strong>Gap accounting is public</strong>: hardware, model, dtype, and <code>_TBD_</code> markers
+   are stated instead of guessed.</li>
+</ol>
+<blockquote>
+<p><strong>Reference machine for every committed number:</strong> 4-core Intel Tiger Lake,
+19.7 GB RAM, <strong>no GPU</strong>, <code>Qwen/Qwen2.5-0.5B-Instruct</code> in <strong>fp32</strong>.
+These are CPU numbers. No CUDA number is claimed anywhere.
+See <a href="REPRODUCE/"><code>REPRODUCE.md</code></a> and <a href="GAP_ANALYSIS/"><code>GAP_ANALYSIS.md</code></a>.</p>
+</blockquote>
+<hr />
+<h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<pre><code> HTTP / SSE ──► FastAPI server ──► Scheduler ──► OverlapEngine ──► ModelRunner
+                (rate limit,       (priority,     (prefill/decode    (PagedAttention
+                 dedup, grammar,    chunked        pipelining,        over a paged KV
+                 backpressure,      prefill,       double buffers)    cache, CUDA-graph
+                 /metrics)          SLO admit,                        decode buckets)
+                                    preempt)
+                     │                                                   │
+                     └── Prometheus registry ◄── queue-wait ─────────────┘
+                              ▲
+                     bench/run_suite.py ──► bench/data/*.csv ──► bench/plot.py
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>miniserve/blocks.py</code></td>
+<td>Paged KV blocks, refcounts, copy-on-write forks, eviction</td>
+</tr>
+<tr>
+<td><code>miniserve/prefix_cache.py</code></td>
+<td>Radix trie over block tables (block-granular prefix reuse)</td>
+</tr>
+<tr>
+<td><code>miniserve/scheduler.py</code></td>
+<td>Priority + aging, chunked prefill, preemption, SLO admission</td>
+</tr>
+<tr>
+<td><code>miniserve/overlap.py</code></td>
+<td>Double-buffered, side-thread step pipelining</td>
+</tr>
+<tr>
+<td><code>miniserve/engine.py</code></td>
+<td>Thin composition of scheduler + overlap engine</td>
+</tr>
+<tr>
+<td><code>miniserve/attention.py</code></td>
+<td>PagedAttention: gather + masked softmax over pages</td>
+</tr>
+<tr>
+<td><code>miniserve/model_runner.py</code></td>
+<td>HF model hosting, paged KV injection, bucketed decode graphs</td>
+</tr>
+<tr>
+<td><code>miniserve/sampler.py</code></td>
+<td>Temperature/top-k/top-p + zero-dependency JSON grammar</td>
+</tr>
+<tr>
+<td><code>miniserve/server.py</code></td>
+<td>OpenAI-compatible API, dedup, rate limit, <code>/metrics</code></td>
+</tr>
+<tr>
+<td><code>miniserve/metrics.py</code></td>
+<td>Dependency-free Prometheus text exposition</td>
+</tr>
+<tr>
+<td><code>bench/*</code></td>
+<td>Client, suite, plots, capacity planner, regression gate</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="measured-performance-cpu-reference-see-csvs">Measured Performance (CPU reference; see CSVs)<a class="headerlink" href="#measured-performance-cpu-reference-see-csvs" title="Permanent link">&para;</a></h2>
+<h3 id="roofline-where-the-engine-lands">Roofline — where the engine lands<a class="headerlink" href="#roofline-where-the-engine-lands" title="Permanent link">&para;</a></h3>
+<p><img alt="roofline" src="bench/data/roofline.png" /></p>
+<p>Decode is memory-bound at low batch (arithmetic intensity 0.50–0.97 FLOP/byte)
+and the engine still reaches only <strong>0.0043–0.0227 TFLOP/s</strong>: <strong>0.6–3.2% of the
+assumed 0.72 TFLOP/s CPU compute peak</strong> and far below the 51.2 GB/s memory
+roofline. The distance is the missing kernel (<code>kernels/</code> is empty), not the
+algorithm. Raw points: <a href="bench/data/roofline.csv"><code>bench/data/roofline.csv</code></a>.</p>
+<h3 id="sweep-results">Sweep results<a class="headerlink" href="#sweep-results" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">concurrency</th>
+<th style="text-align: right;">isl</th>
+<th style="text-align: right;">osl</th>
+<th style="text-align: right;">TTFT p50</th>
+<th style="text-align: right;">TTFT p99</th>
+<th style="text-align: right;">ITL p50</th>
+<th style="text-align: right;">ITL p99</th>
+<th style="text-align: right;">tok/s</th>
+<th>source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8 270 ms</td>
+<td style="text-align: right;">8 270 ms</td>
+<td style="text-align: right;">833 ms</td>
+<td style="text-align: right;">1 509 ms</td>
+<td style="text-align: right;">0.874</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">28 844 ms</td>
+<td style="text-align: right;">28 844 ms</td>
+<td style="text-align: right;">409 ms</td>
+<td style="text-align: right;">1 075 ms</td>
+<td style="text-align: right;">1.078</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">19 718 ms</td>
+<td style="text-align: right;">35 035 ms</td>
+<td style="text-align: right;">422 ms</td>
+<td style="text-align: right;">3 554 ms</td>
+<td style="text-align: right;">1.834</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">71 659 ms</td>
+<td style="text-align: right;">89 553 ms</td>
+<td style="text-align: right;">997 ms</td>
+<td style="text-align: right;">2 393 ms</td>
+<td style="text-align: right;">1.601</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1024</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">38 746 ms</td>
+<td style="text-align: right;">72 788 ms</td>
+<td style="text-align: right;">313 ms</td>
+<td style="text-align: right;">770 ms</td>
+<td style="text-align: right;">1.354</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">11 574 ms</td>
+<td style="text-align: right;">15 051 ms</td>
+<td style="text-align: right;">764 ms</td>
+<td style="text-align: right;">1 267 ms</td>
+<td style="text-align: right;">3.195</td>
+<td><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">33 085 ms</td>
+<td style="text-align: right;">56 082 ms</td>
+<td style="text-align: right;">1 096 ms</td>
+<td style="text-align: right;">14 919 ms</td>
+<td style="text-align: right;">2.178</td>
+<td><code>all_results.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>Throughput is <strong>not monotonic</strong> in concurrency (c=2: 1.83, c=4: 1.60 tok/s):
+four rows on four cores thrash. That is the measurement, not a model.</p>
+<p><img alt="throughput" src="bench/data/throughput_vs_concurrency.png" />
+<img alt="latency" src="bench/data/latency_vs_concurrency.png" /></p>
+<h3 id="slo-capacity-and-the-honest-zero">SLO capacity — and the honest zero<a class="headerlink" href="#slo-capacity-and-the-honest-zero" title="Permanent link">&para;</a></h3>
+<p><img alt="slo capacity" src="bench/data/slo_capacity.png" /></p>
+<table>
+<thead>
+<tr>
+<th>SLO (p99 TTFT / p99 ITL)</th>
+<th>workload</th>
+<th style="text-align: right;">max concurrency</th>
+<th style="text-align: right;">tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500 ms / 50 ms</td>
+<td>isl=512, osl=128</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>40 000 ms / 4 000 ms</td>
+<td>isl=512, osl=64</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1.834</td>
+</tr>
+<tr>
+<td>20 000 ms / 2 000 ms</td>
+<td>isl=128, osl=32</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3.195</td>
+</tr>
+</tbody>
+</table>
+<p>A production-shaped SLO admits <strong>zero</strong> requests on this hardware. The planner
+returns <code>0</code>, not a plausible-looking number. Details:
+<a href="https://github.com/ammmanism/miniserve/blob/main/docs/CAPACITY.md"><code>docs/CAPACITY.md</code></a>, data:
+<a href="bench/data/slo_capacity.csv"><code>bench/data/slo_capacity.csv</code></a>.</p>
+<h3 id="cost-per-million-tokens">Cost per million tokens<a class="headerlink" href="#cost-per-million-tokens" title="Permanent link">&para;</a></h3>
+<p><code>GPU_HOURLY_USD</code> is applied to every row. One committed row is priced at
+<strong>2.50 USD/h</strong> (a hypothetical GPU rate, used to exercise the pipeline):</p>
+<pre><code>c=8, isl=128, osl=32 -&gt; 2.178 tok/s -&gt; 318.89 USD per 1M generated tokens
+</code></pre>
+<p>On CPU that dollar figure is not a market price — it exists to prove the
+column's arithmetic (<code>device=cpu</code>, <code>gpu_hourly_usd=2.5</code> are in the row).
+Data: <a href="bench/data/all_results.csv"><code>bench/data/all_results.csv</code></a>.</p>
+<p><img alt="cost" src="bench/data/cost_per_million_tokens.png" /></p>
+<h3 id="cpu-side-microbenchmarks">CPU-side microbenchmarks<a class="headerlink" href="#cpu-side-microbenchmarks" title="Permanent link">&para;</a></h3>
+<p><img alt="microbench" src="bench/data/microbench.png" /></p>
+<table>
+<thead>
+<tr>
+<th>component</th>
+<th>op</th>
+<th style="text-align: right;">throughput</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block_manager</td>
+<td>allocate+free</td>
+<td style="text-align: right;">28 700 ops/s (34.8 µs)</td>
+</tr>
+<tr>
+<td>prefix_cache</td>
+<td>match, cold</td>
+<td style="text-align: right;">983 671 ops/s (1.02 µs)</td>
+</tr>
+<tr>
+<td>prefix_cache</td>
+<td>match, 90% hit</td>
+<td style="text-align: right;">56 220 ops/s (17.8 µs)</td>
+</tr>
+<tr>
+<td>sampler</td>
+<td>greedy, 151 936 logits</td>
+<td style="text-align: right;"><strong>18.8 ops/s (53 ms)</strong></td>
+</tr>
+<tr>
+<td>scheduler</td>
+<td>step, 32 running</td>
+<td style="text-align: right;">10 648 ops/s (93.9 µs)</td>
+</tr>
+</tbody>
+</table>
+<p>The Python greedy sampler is the visible CPU-side gap (53 ms/token). Data:
+<a href="bench/data/microbench.csv"><code>bench/data/microbench.csv</code></a>.</p>
+<hr />
+<h2 id="gap-table-vs-industry-engines">Gap Table vs Industry Engines<a class="headerlink" href="#gap-table-vs-industry-engines" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dimension</th>
+<th style="text-align: left;">miniserve (measured)</th>
+<th style="text-align: center;">vLLM</th>
+<th style="text-align: center;">SGLang</th>
+<th style="text-align: left;">Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Greedy parity vs HF</td>
+<td style="text-align: left;">CI smoke 8/8; 200-prompt gate via <code>pytest tests/test_parity.py</code></td>
+<td style="text-align: center;">reference</td>
+<td style="text-align: center;">reference</td>
+<td style="text-align: left;"><code>tests/test_parity.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Paged attention</td>
+<td style="text-align: left;">PyTorch paged path</td>
+<td style="text-align: center;">C++/CUDA</td>
+<td style="text-align: center;">Triton/FlashInfer</td>
+<td style="text-align: left;"><code>miniserve/attention.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Triton split-K decode kernel</td>
+<td style="text-align: left;">shipped, <strong>CUDA launch unverified here</strong></td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"><code>kernels/paged_attn_triton.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FP8 GEMM / tensor-core matmul</strong></td>
+<td style="text-align: left;"><strong>not shipped</strong></td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"><code>GAP_ANALYSIS.md</code> Gap 2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Continuous batching + chunked prefill</td>
+<td style="text-align: left;">yes (static chunk size)</td>
+<td style="text-align: center;">yes (adaptive)</td>
+<td style="text-align: center;">yes (adaptive)</td>
+<td style="text-align: left;"><code>miniserve/scheduler.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prefix cache</td>
+<td style="text-align: left;">radix, <strong>block-granular</strong></td>
+<td style="text-align: center;">hash/block</td>
+<td style="text-align: center;"><strong>token-granular</strong></td>
+<td style="text-align: left;">30-token prefix reuses 16 → <code>prefix_granularity.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">CUDA-graph decode</td>
+<td style="text-align: left;">bucketed, <strong>CPU fallback measured only</strong></td>
+<td style="text-align: center;">native</td>
+<td style="text-align: center;">native</td>
+<td style="text-align: left;"><code>cuda_graph_tradeoff.csv</code> (0.72–1.39x = noise)</td>
+</tr>
+<tr>
+<td style="text-align: left;">JSON grammar</td>
+<td style="text-align: left;">zero-dep compiler</td>
+<td style="text-align: center;">Outlines/XGrammar</td>
+<td style="text-align: center;">Outlines/XGrammar</td>
+<td style="text-align: left;"><code>miniserve/sampler.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Request dedup</td>
+<td style="text-align: left;">native async</td>
+<td style="text-align: center;">router-level</td>
+<td style="text-align: center;">router-level</td>
+<td style="text-align: left;"><code>miniserve/server.py</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Prometheus metrics</td>
+<td style="text-align: left;">counters/gauges/histograms</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"><code>miniserve/metrics.py</code>, <code>/metrics</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Throughput @ c=4, isl=512</strong></td>
+<td style="text-align: left;"><strong>1.601 tok/s (CPU)</strong></td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: left;"><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>P99 ITL @ c=4, isl=512</strong></td>
+<td style="text-align: left;"><strong>2 393 ms (CPU)</strong></td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: left;"><code>all_results.csv</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cost / 1M tokens</strong></td>
+<td style="text-align: left;"><strong>318.89 USD</strong> (2.50 USD/h demo)</td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: center;"><code>_TBD_</code></td>
+<td style="text-align: left;"><code>all_results.csv</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>_TBD_</code> means <strong>not measured on this hardware and no version-pinned source
+cited</strong>. Filling them requires running vLLM and SGLang on the same machine
+with the same model; see <code>GAP_ANALYSIS.md</code> §"How to fill the <code>_TBD_</code> rows".</p>
+<hr />
+<h2 id="what-this-engine-does-not-do">What this engine does NOT do<a class="headerlink" href="#what-this-engine-does-not-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No FP8 GEMM and no tensor-core matmul</strong> in the shipped model path. The
+  Triton kernel uses <code>tl.dot</code> for its attention scores, but the projections
+  and the default decode path remain PyTorch SDPA.</li>
+<li><strong>No GPU-verified Triton issue report</strong>: the split-K kernel ships and its
+  algorithm is CPU-tested against SDPA, but this host has no CUDA device, so
+  the launch, autotune and RoPE paths are covered only by CUDA-gated tests
+  that skip here. No Triton latency number is claimed anywhere.</li>
+<li><strong>No token-granular prefix reuse</strong> — only whole 16-token blocks.</li>
+<li><strong>No cross-node tensor parallelism</strong>; single process, single device.</li>
+<li><strong>No CUDA-verified numbers</strong>: the CUDA-graph and NVML paths are structured
+  and unit-tested but were never executed on a GPU here.</li>
+<li><strong>The FastAPI server is a stub generator.</strong> It validates API shape, dedup,
+  rate limiting, backpressure, and metrics plumbing — not model throughput.
+  Engine numbers and HTTP numbers are labelled separately (<code>source=engine</code>
+  vs <code>source=http</code>).</li>
+</ul>
+<hr />
+<h2 id="build-verification-status">Build &amp; Verification Status<a class="headerlink" href="#build-verification-status" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Part</th>
+<th style="text-align: left;">Milestone</th>
+<th style="text-align: left;">Gate</th>
+<th style="text-align: center;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>v0.1</code>–<code>v0.4</code></td>
+<td style="text-align: left;">Skeleton, blocks, prefix cache, scheduler</td>
+<td style="text-align: left;"><code>pytest tests/test_blocks.py tests/test_prefix_cache.py tests/test_scheduler.py -x -q</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v0.5</code>–<code>v0.6</code></td>
+<td style="text-align: left;">Paged attention + HF greedy parity</td>
+<td style="text-align: left;"><code>pytest tests/test_parity.py -x -q</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v0.7</code></td>
+<td style="text-align: left;">Production-shaped server</td>
+<td style="text-align: left;"><code>pytest tests/test_server.py -x -q</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v0.8</code></td>
+<td style="text-align: left;">Overlap engine</td>
+<td style="text-align: left;"><code>python bench/overlap_proof.py</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v0.9</code></td>
+<td style="text-align: left;">CUDA-graph decode (Step A)</td>
+<td style="text-align: left;"><code>pytest tests/test_cuda_graph.py -x -q</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v0.9</code></td>
+<td style="text-align: left;">Triton v2 (Step B)</td>
+<td style="text-align: left;"><code>pytest tests/test_triton_parity.py -x -q</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>v1.0</code></td>
+<td style="text-align: left;">Empirical benchmark suite</td>
+<td style="text-align: left;"><code>python bench/regression_gate.py --baseline bench/data/baseline.csv</code></td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<p><code>v0.9</code> Step B ships split-K flash decoding (<code>q_len == 1</code>), <code>tl.dot</code>
+tensor-core tiling (BLOCK_M=16 / BLOCK_N=64), a persisted autotune config
+space, and fused RoPE. The gate is green because the <em>algorithm</em> (split
+decomposition, log-sum-exp merge, masked paged gather, fused rotation) is
+parity-tested on CPU against SDPA; the Triton launch itself is tested only on
+CUDA and is reported as <strong>skipped</strong> on this CPU-only host, not as passing.
+Run <code>python kernels/tune.py</code> on a GPU to turn the declared autotune space
+into a measured one.</p>
+<hr />
+<h2 id="quick-start">Quick Start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">pip install -e &quot;.[dev]&quot;
+python -c &quot;import miniserve; print('ok')&quot;
+
+# correctness (8-prompt smoke; drop the env var for the 200-prompt gate)
+MINISERVE_PARITY_PROMPTS=8 pytest tests/test_parity.py -q
+
+# one benchmark point (this produces the row quoted above)
+python bench/run_suite.py --concurrency 4 --isl 512 --osl 64
+
+# full committed grid + roofline + plots
+python bench/run_suite.py --matrix
+python bench/plot.py
+
+# SLO capacity + regression gate
+python bench/capacity_planner.py --slo-ttft 500 --slo-itl 50 --isl 512 --osl 128
+python bench/regression_gate.py --baseline bench/data/baseline.csv
+
+# server + live metrics (stub generator)
+uvicorn miniserve.server:create_app --factory --port 8000
+# or, from a `pip install miniserve` env (v1.0.0+):
+#   miniserve --host 0.0.0.0 --port 8000
+curl -s localhost:8000/metrics | grep miniserve_ttft_seconds_bucket
+</code></pre>
+<p>Docker: <code>docker build -t miniserve . &amp;&amp; docker run -p 8000:8000 miniserve</code>.
+Full reproduction steps: <a href="REPRODUCE/"><code>REPRODUCE.md</code></a>.</p>
+<hr />
+<h2 id="contributing-discipline">Contributing &amp; Discipline<a class="headerlink" href="#contributing-discipline" title="Permanent link">&para;</a></h2>
+<p>Bound by <strong><a href="https://github.com/ammmanism/miniserve/blob/main/AGENTS.md">AGENTS.md</a></strong>:
+- No CSV, no claim — a performance number without a committed CSV is deleted.
+- No fabricated comparisons — vLLM/SGLang numbers need a run or a citation.
+- ≤ 200 lines of net new code per logical pass; one core file per task.
+- Never weaken, skip, or delete a failing test.</p>
+<div align="center">
+<sub>Built to be checked. If a number here disagrees with your run, this README is wrong — open an issue.</sub>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="REPRODUCE/" class="md-footer__link md-footer__link--next" aria-label="Next: Reproduce">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Reproduce
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": ".", "features": ["navigation.footer", "content.code.copy"], "search": "assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+    
+  </body>
+</html>
