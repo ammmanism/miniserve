@@ -224,7 +224,7 @@ into a measured one.
 ## Quick Start
 
 ```bash
-pip install -e ".[dev]" "transformers==5.13.0"
+pip install -e ".[dev]"
 python -c "import miniserve; print('ok')"
 
 # correctness (8-prompt smoke; drop the env var for the 200-prompt gate)

@@ -40,7 +40,7 @@ jobs:
       - name: Install CPU-only torch first (small wheel)
         run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Install project
-        run: pip install -e ".[dev]" "transformers==5.13.0"
+        run: pip install -e ".[dev]"
       - name: Run fast suite (blocks, prefix cache, scheduler, overlap, engine, server, triton, cuda graph)
         run: pytest tests/ -q --ignore tests/test_parity.py
       - name: Benchmark artifacts smoke (gate, microbench, plots)
@@ -70,7 +70,7 @@ jobs:
       - name: Install CPU-only torch first (small wheel)
         run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Install project + transformers
-        run: pip install -e ".[dev]" "transformers==5.13.0"
+        run: pip install -e ".[dev]"
       - name: Greedy parity vs HuggingFace
         run: pytest tests/test_parity.py -q
 
@@ -120,10 +120,11 @@ jobs:
           if [[ "${{ matrix.torch }}" == "2.3.1" ]]; then
             # torch 2.3 wheels predate numpy 2.0; use the concurrent numpy 1.x.
             pip install "numpy>=1.24,<2"
-            # transformers >= 5 needs torch >= 2.4 (verified locally: its import
-            # shim disables PyTorch below 2.4 → "requires the PyTorch library").
-            pip install "transformers==4.53.2"
           fi
+          # transformers 5.x requires torch >= 2.6; every matrix cell uses
+          # torch <= 2.5, so pin to 4.53.2 for all cells (verified locally:
+          # 5.20.2 disables PyTorch on 2.5.0 and breaks test_cuda_graph).
+          pip install "transformers==4.53.2"
       - name: Run fast suite (excl. long HF grid; that is the parity job)
         run: pytest -m "not gpu and not slow" -x -q
 
@@ -232,7 +233,7 @@ jobs:
       - name: Install CPU-only torch first (small wheel)
         run: pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
       - name: Install project + transformers
-        run: pip install -e ".[dev]" "transformers==5.13.0"
+        run: pip install -e ".[dev]"
       - name: c=4 smoke suite
         run: python bench/run_suite.py --concurrency 4 --isl 512 --osl 64
       - name: Regression gate vs committed baseline
