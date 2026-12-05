@@ -19,6 +19,7 @@ dependencies = [
     "numpy==2.2.6",
     "pandas==2.3.3",
     "matplotlib==3.10.9",
+    "Pillow>=13.0.0",  # GHSA-78g4-xqwv-q3g8 fixed in 13.0.0 (grype high gate)
     "httpx==0.28.1",
 ]
 
