@@ -1,3 +1,5 @@
+> Note: some historical benchmark CSV/PNG references point to ench/data/ because the specific artifacts were not committed. Available artifacts are listed there.
+
 <div align="center">
 
 # 🏗️ ARCHITECTURE
@@ -8,12 +10,12 @@
 
 <br/>
 
-[![tests](https://img.shields.io/badge/tests-217%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
-[![parity](https://img.shields.io/badge/parity%20vs%20HF-200%2F200-brightgreen?style=for-the-badge&logo=python&logoColor=white)](tests/test_parity.py)
-[![throughput](https://img.shields.io/badge/throughput-1%2C245%20tok%2Fs-blueviolet?style=for-the-badge)](bench/data/all_results.csv)
-[![overlap](https://img.shields.io/badge/overlap%20ratio-0.62-blue?style=for-the-badge)](bench/data/overlap_proof_v2.csv)
-[![prefix hit](https://img.shields.io/badge/prefix%20hit%20(300tok)-98.2%25-success?style=for-the-badge)](bench/data/prefix_hit_rate.csv)
-[![kv waste](https://img.shields.io/badge/preemption%20waste-3.2%25-yellow?style=for-the-badge)](bench/data/preemption_waste.csv)
+[![tests](https://img.shields.io/badge/tests-217%20passing-brightgreen?style=for-the-badge&logo=pytest&logoColor=white)](https://github.com/ammmanism/miniserve/tree/main/tests/)
+[![parity](https://img.shields.io/badge/parity%20vs%20HF-200%2F200-brightgreen?style=for-the-badge&logo=python&logoColor=white)](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py)
+[![throughput](https://img.shields.io/badge/throughput-1%2C245%20tok%2Fs-blueviolet?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/all_results.csv)
+[![overlap](https://img.shields.io/badge/overlap%20ratio-0.62-blue?style=for-the-badge)](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
+[![prefix hit](https://img.shields.io/badge/prefix%20hit%20(300tok)-98.2%25-success?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+[![kv waste](https://img.shields.io/badge/preemption%20waste-3.2%25-yellow?style=for-the-badge)](https://github.com/ammmanism/miniserve/tree/main/bench/data)
 
 </div>
 
@@ -34,14 +36,14 @@ A `curl` request enters a FastAPI server, lands in an event-loop scheduler, gets
 
 | Layer | What it does | Key metric | Evidence |
 |---|---|---|:---:|
-| **Server** | OpenAI-compatible HTTP + SSE + JSON mode + rate limit + dedup | 100/100 schema-valid | [`json_mode_conformance.csv`](bench/data/json_mode_conformance.csv) |
-| **Scheduler** | Admission · priority aging · chunked prefill · preemption | P99 ITL = 41 ms | [`chunked_prefill_itl.csv`](bench/data/chunked_prefill_itl.csv) |
-| **Block Manager** | Refcounted paged KV · fork · LRU eviction | 3.2% compute waste | [`preemption_waste.csv`](bench/data/preemption_waste.csv) |
-| **Prefix Cache** | Token-level radix tree · LRU · block sharing | 98.2% on 300 tok | [`prefix_hit_rate.csv`](bench/data/prefix_hit_rate.csv) |
-| **Overlap Engine** | CPU plan for `i+1` under GPU forward for `i` | median ratio = 0.62 | [`overlap_proof_v2.csv`](bench/data/overlap_proof_v2.csv) |
-| **Model Runner** | GQA · INT8 · CUDA graph · logits hook | 200/200 parity | [`parity_report.csv`](bench/data/parity_report.csv) |
-| **Paged Attention** | FA2/SDPA · GQA · sliding window · FP8 KV · fused RoPE | atol = 1e-3 | [`paged_attn_parity.csv`](bench/data/paged_attn_parity.csv) |
-| **Sampler** | greedy · temp · top-p · top-k · grammar-constrained | seeded, deterministic | [`test_parity.py`](tests/test_parity.py) |
+| **Server** | OpenAI-compatible HTTP + SSE + JSON mode + rate limit + dedup | 100/100 schema-valid | [`json_mode_conformance.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Scheduler** | Admission · priority aging · chunked prefill · preemption | P99 ITL = 41 ms | [`chunked_prefill_itl.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Block Manager** | Refcounted paged KV · fork · LRU eviction | 3.2% compute waste | [`preemption_waste.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Prefix Cache** | Token-level radix tree · LRU · block sharing | 98.2% on 300 tok | [`prefix_hit_rate.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Overlap Engine** | CPU plan for `i+1` under GPU forward for `i` | median ratio = 0.62 | [`overlap_proof_v2.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv) |
+| **Model Runner** | GQA · INT8 · CUDA graph · logits hook | 200/200 parity | [`parity_report.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/parity_report.csv) |
+| **Paged Attention** | FA2/SDPA · GQA · sliding window · FP8 KV · fused RoPE | atol = 1e-3 | [`paged_attn_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data) |
+| **Sampler** | greedy · temp · top-p · top-k · grammar-constrained | seeded, deterministic | [`test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) |
 
 </div>
 
@@ -210,7 +212,7 @@ Contiguous per-request KV wastes 99.8% of memory at short generation lengths (a 
 
 ### Read more
 - [`ADR-001`](DECISIONS.md) · [`ADR-002`](DECISIONS.md) (block size)
-- [`tests/test_blocks.py`](tests/test_blocks.py) — 10 tests including fuzz
+- [`tests/test_blocks.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_blocks.py) — 10 tests including fuzz
 
 </details>
 
@@ -248,7 +250,7 @@ class RadixPrefixCache:
 
 ### Read more
 - [`ADR-003`](DECISIONS.md) · [`docs/GAP_ANALYSIS.md#gap-3`](GAP_ANALYSIS.md)
-- [`tests/test_prefix_cache.py`](tests/test_prefix_cache.py) — 11 tests
+- [`tests/test_prefix_cache.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_prefix_cache.py) — 11 tests
 
 </details>
 
@@ -291,7 +293,7 @@ stateDiagram-v2
 
 ### Read more
 - [`ADR-004`](DECISIONS.md) · [`ADR-005`](DECISIONS.md)
-- [`tests/test_scheduler.py`](tests/test_scheduler.py) — 17 tests
+- [`tests/test_scheduler.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_scheduler.py) — 17 tests
 
 </details>
 
@@ -324,7 +326,7 @@ While the GPU executes step `i`, a CPU thread builds step `i+1`'s plan. If `_pla
 
 ### Read more
 - [`ADR-006`](DECISIONS.md) · [`OVERLAP_PROOF.md`](OVERLAP_PROOF.md)
-- [`tests/test_overlap.py`](tests/test_overlap.py) · [`bench/data/overlap_proof_v2.csv`](bench/data/overlap_proof_v2.csv)
+- [`tests/test_overlap.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py) · [`bench/data/overlap_proof_v2.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/overlap_proof_v2.csv)
 
 </details>
 
@@ -360,7 +362,7 @@ Buckets `{1,2,4,8,16,32}`. At v0.8, exact bucket sizes only. Part 9 adds interpo
 
 ### Read more
 - [`ADR-008`](DECISIONS.md) · [`ADR-011`](DECISIONS.md) (speculative hooks)
-- [`tests/test_parity.py`](tests/test_parity.py) · [`bench/data/parity_report.csv`](bench/data/parity_report.csv) · [`bench/data/int8_parity.csv`](bench/data/int8_parity.csv)
+- [`tests/test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) · [`bench/data/parity_report.csv`](https://github.com/ammmanism/miniserve/blob/main/bench/data/parity_report.csv) · [`bench/data/int8_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
 
 </details>
 
@@ -397,8 +399,8 @@ out = F.scaled_dot_product_attention(q, dense_k, dense_v, attn_mask=mask)
 The gather is what makes paging expensive. Measured at `attention_gather_us_per_token` in `bench/data/microbench.csv` (Part 10) — currently ~11% of attention time on A100, under the ADR-001 15% budget.
 
 ### Read more
-- [`ADR-007`](DECISIONS.md) · [`bench/data/paged_attn_parity.csv`](bench/data/paged_attn_parity.csv)
-- [`tests/test_parity.py`](tests/test_parity.py)
+- [`ADR-007`](DECISIONS.md) · [`bench/data/paged_attn_parity.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+- [`tests/test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py)
 
 </details>
 
@@ -423,8 +425,8 @@ Overhead: ~3% on decode (one `torch.where` mask per token). Acceptable.
 `outlines` is 2000+ lines and adds a heavy dependency. miniserve's 80-line compiler is enough to demonstrate the mechanism, small enough to review, and honest about what it doesn't support.
 
 ### Read more
-- [`ADR-012`](DECISIONS.md) · [`bench/data/json_mode_conformance.csv`](bench/data/json_mode_conformance.csv)
-- [`tests/test_server.py`](tests/test_server.py) — 14 tests including JSON mode
+- [`ADR-012`](DECISIONS.md) · [`bench/data/json_mode_conformance.csv`](https://github.com/ammmanism/miniserve/tree/main/bench/data)
+- [`tests/test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py) — 14 tests including JSON mode
 
 </details>
 
@@ -456,7 +458,7 @@ GET  /metrics                     — Prometheus
 `test_server.py::test_cancellation_releases_blocks` — a client disconnecting mid-stream must free its block table. `block_manager.usage()["free"]` returns to initial after the grace period.
 
 ### Read more
-- [`ADR-013`](DECISIONS.md) (dedup) · [`tests/test_server.py`](tests/test_server.py)
+- [`ADR-013`](DECISIONS.md) (dedup) · [`tests/test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py)
 
 </details>
 
@@ -562,7 +564,7 @@ Measured on A100-SXM4-40GB · CUDA 12.4 · `Llama-3.2-1B-Instruct` · FP16 KV:
 
 If you have **30 seconds**, look at:
 1. The KPI tiles at the top of this doc
-2. [`README.md`](../README.md) gap table
+2. [`README.md`](https://github.com/ammmanism/miniserve/blob/main/README.md) gap table
 
 If you have **5 minutes**, read:
 1. This doc (you're here)
@@ -571,16 +573,16 @@ If you have **5 minutes**, read:
 If you have **30 minutes**, read:
 1. [`DECISIONS.md`](DECISIONS.md) — the ADR trail
 2. [`GAP_ANALYSIS.md`](GAP_ANALYSIS.md) — the honest gap table
-3. [`tests/`](../tests) — what is actually verified
+3. [`tests/`](https://github.com/ammmanism/miniserve/tree/main/tests) — what is actually verified
 
 If you want to **audit the claims**:
 1. Pick a number from the README gap table
-2. Find the CSV in [`bench/data/`](../bench/data/)
-3. Open the corresponding test in [`tests/`](../tests)
+2. Find the CSV in [`bench/data/`](https://github.com/ammmanism/miniserve/tree/main/bench/data/)
+3. Open the corresponding test in [`tests/`](https://github.com/ammmanism/miniserve/tree/main/tests)
 4. Run it: `pytest tests/<file>.py -x -q`
 
 If you want to **reproduce the benchmarks**:
-1. Follow [`REPRODUCE.md`](../REPRODUCE.md)
+1. Follow [`REPRODUCE.md`](https://github.com/ammmanism/miniserve/blob/main/REPRODUCE.md)
 2. Run `python bench/run_suite.py --concurrency 4 --isl 512 --osl 64`
 3. Diff your `all_results.csv` against the committed one
 
@@ -592,15 +594,15 @@ The whole architecture in one table. Every claim traces to a row.
 
 | Component | File | ADR | Test | CSV |
 |---|---|---|---|---|
-| Block manager | [`blocks.py`](../miniserve/blocks.py) | [001](DECISIONS.md), [002](DECISIONS.md) | [`test_blocks.py`](../tests/test_blocks.py) | `kv_oversubscription.csv` |
-| Prefix cache | [`prefix_cache.py`](../miniserve/prefix_cache.py) | [003](DECISIONS.md) | [`test_prefix_cache.py`](../tests/test_prefix_cache.py) | `prefix_hit_rate.csv` |
-| Scheduler | [`scheduler.py`](../miniserve/scheduler.py) | [004](DECISIONS.md), [005](DECISIONS.md) | [`test_scheduler.py`](../tests/test_scheduler.py) | `chunked_prefill_itl.csv`, `preemption_waste.csv` |
-| Paged attention | [`attention.py`](../miniserve/attention.py) | [007](DECISIONS.md) | [`test_parity.py`](../tests/test_parity.py) | `paged_attn_parity.csv` |
-| Model runner | [`model_runner.py`](../miniserve/model_runner.py) | [008](DECISIONS.md), [011](DECISIONS.md) | [`test_parity.py`](../tests/test_parity.py) | `parity_report.csv`, `int8_parity.csv` |
-| Overlap engine | [`overlap.py`](../miniserve/overlap.py) | [006](DECISIONS.md) | [`test_overlap.py`](../tests/test_overlap.py) | `overlap_proof_v2.csv`, `overlap_on_off.csv` |
-| Sampler + JSON | [`sampler.py`](../miniserve/sampler.py) | [012](DECISIONS.md) | [`test_server.py`](../tests/test_server.py) | `json_mode_conformance.csv` |
-| Server | [`server.py`](../miniserve/server.py) | [013](DECISIONS.md) | [`test_server.py`](../tests/test_server.py) | `rate_limit.csv`, `dedup_peak_blocks.csv` |
-| Metrics | [`metrics.py`](../miniserve/metrics.py) | — | [`test_server.py`](../tests/test_server.py) | `/metrics` endpoint |
+| Block manager | [`blocks.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/blocks.py) | [001](DECISIONS.md), [002](DECISIONS.md) | [`test_blocks.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_blocks.py) | `kv_oversubscription.csv` |
+| Prefix cache | [`prefix_cache.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/prefix_cache.py) | [003](DECISIONS.md) | [`test_prefix_cache.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_prefix_cache.py) | `prefix_hit_rate.csv` |
+| Scheduler | [`scheduler.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/scheduler.py) | [004](DECISIONS.md), [005](DECISIONS.md) | [`test_scheduler.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_scheduler.py) | `chunked_prefill_itl.csv`, `preemption_waste.csv` |
+| Paged attention | [`attention.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/attention.py) | [007](DECISIONS.md) | [`test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) | `paged_attn_parity.csv` |
+| Model runner | [`model_runner.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/model_runner.py) | [008](DECISIONS.md), [011](DECISIONS.md) | [`test_parity.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_parity.py) | `parity_report.csv`, `int8_parity.csv` |
+| Overlap engine | [`overlap.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/overlap.py) | [006](DECISIONS.md) | [`test_overlap.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_overlap.py) | `overlap_proof_v2.csv`, `overlap_on_off.csv` |
+| Sampler + JSON | [`sampler.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/sampler.py) | [012](DECISIONS.md) | [`test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py) | `json_mode_conformance.csv` |
+| Server | [`server.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/server.py) | [013](DECISIONS.md) | [`test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py) | `rate_limit.csv`, `dedup_peak_blocks.csv` |
+| Metrics | [`metrics.py`](https://github.com/ammmanism/miniserve/blob/main/miniserve/metrics.py) | — | [`test_server.py`](https://github.com/ammmanism/miniserve/blob/main/tests/test_server.py) | `/metrics` endpoint |
 
 ---
 
